@@ -36,7 +36,7 @@ $tabsId = $block->getTabsHtmlId();
                         <source media="(min-width: 768px)" type="image/webp" srcset="<?= $escaper->escapeUrl($block->getOptimizedUrl($desktopImg, 1920, 'webp')); ?>">
                         <source media="(min-width: 768px)" srcset="<?= $escaper->escapeUrl($block->getOptimizedUrl($desktopImg, 1920, '')); ?>">
                         <source type="image/webp" srcset="<?= $escaper->escapeUrl($block->getOptimizedUrl($mobileImg, 828, 'webp')); ?>">
-                        <img src="<?= $escaper->escapeUrl($block->getOptimizedUrl($mobileImg, 828, '')); ?>" alt="<?= $escaper->escapeHtmlAttr($slide->getBannerName()); ?>" loading="<?= $eager ? 'eager' : 'lazy' ?>"<?= $eager ? ' fetchpriority="high"' : '' ?> decoding="async" style="width:auto;">
+                        <img src="<?= $escaper->escapeUrl($block->getOptimizedUrl($mobileImg, 828, '')); ?>" alt="<?= $escaper->escapeHtmlAttr($slide->getBannerName()); ?>" loading="<?= $eager ? 'eager' : 'lazy' ?>"<?= $eager ? ' fetchpriority="high"' : '' ?> decoding="async">
                     </picture>
 
                     <?php if ($slide->getShowBannerOverlay()) : ?>
