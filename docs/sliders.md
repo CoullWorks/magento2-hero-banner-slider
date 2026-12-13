@@ -11,9 +11,9 @@ A slider is a named, ordered list of banners. Open **Content, CoullWorks Banner 
 
 The toolbar is the standard sticky one: **Filters**, the **Default View** bookmark menu, **Columns** and paging.
 
-## Add new slider
+## Add New Banner Slider
 
-The orange button at the top opens an empty [slider form](#the-slider-form).
+The orange **Add New Banner Slider** button at the top opens an empty [slider form](#the-slider-form).
 
 ## Selection column
 
@@ -53,7 +53,7 @@ Deleting a slider does not delete its banners. A page that still places the dele
 
 ## Inline edit
 
-Click a row to change the name or the slide ids in the grid. Typing the slide ids by hand is easy to get wrong, so use the form to change slides.
+Click a row to change the name or the Enabled switch in the grid. The slide list is read-only in the grid, because typing slide ids by hand is easy to get wrong; use the form to change slides.
 
 ## The slider form
 
@@ -96,9 +96,9 @@ The list is stored as a short text field, so it holds about 40 to 50 banners.
 | Button | What it does |
 |---|---|
 | **Back** | Returns to the grid |
-| **Delete Bannerslider** | Only on an existing slider. Asks first, naming the slider |
+| **Delete Banner Slider** | Only on an existing slider. Asks first, naming the slider |
 | **Save and Continue Edit** | Saves and stays on the form |
-| **Save Banner slider** | Saves and returns to the grid |
+| **Save Banner Slider** | Saves and returns to the grid |
 
 ![The delete confirmation on the slider form, naming the slider](screenshots/hero-banner-slider-slider-form-delete-confirm-1280.webp)
 
@@ -108,15 +108,18 @@ The list is stored as a short text field, so it holds about 40 to 50 banners.
 
 | Message | When |
 |---|---|
-| You saved the Bannerslider. | A save worked |
-| You deleted the Bannerslider. | A delete worked |
-| We can't find a Bannerslider to delete. | The slider was already gone |
+| You saved the banner slider. | A save worked |
+| You deleted the banner slider. | A delete worked |
+| This banner slider no longer exists. | You opened or saved a slider that was deleted |
+| We can't find a banner slider to delete. | The slider was already gone |
 
-![The You saved the Bannerslider message](screenshots/hero-banner-slider-slider-saved-message-1280.webp)
+Versions before this one said "Bannerslider" in these messages.
+
+![The You saved the banner slider message](screenshots/hero-banner-slider-slider-saved-message-1280.webp)
 
 *The save message.*
 
-![The You deleted the Bannerslider message](screenshots/hero-banner-slider-slider-deleted-message-1280.webp)
+![The You deleted the banner slider message](screenshots/hero-banner-slider-slider-deleted-message-1280.webp)
 
 *The delete message.*
 

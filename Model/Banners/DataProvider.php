@@ -11,7 +11,6 @@ declare(strict_types=1);
 namespace CoullWorks\BannerSlider\Model\Banners;
 
 use CoullWorks\BannerSlider\Model\ResourceModel\Banners\CollectionFactory;
-use Magento\Catalog\Model\Category\Attribute\Backend\Image as ImageBackendModel;
 use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\App\Request\DataPersistorInterface;
 use Magento\Framework\File\Mime;
@@ -23,6 +22,10 @@ use Magento\Framework\Filesystem;
  */
 class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
 {
+    /**
+     * Data persistor key written by Controller\Adminhtml\Banners\Save after a failed save.
+     */
+    public const PERSISTOR_KEY = 'coullworks_banner_slider_banners';
 
     /**
      * @var \CoullWorks\BannerSlider\Model\ResourceModel\Banners\Collection
@@ -34,10 +37,15 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
      */
     protected $dataPersistor;
 
-
+    /**
+     * @var array|null
+     */
     protected $loadedData;
 
-    /* @var \Magento\Store\Model\StoreManagerInterface
+    /**
+     * Kept for constructor compatibility; image URLs come from the data model (see convertValues()).
+     *
+     * @var \Magento\Store\Model\StoreManagerInterface
      */
     protected $_storeManager;
     /**
@@ -107,17 +115,16 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
             $this->loadedData[$model->getId()] = $this->convertValues($model, $this->loadedData[$model->getId()]);
 
         }
-        $data = $this->dataPersistor->get('coullworks_banner_slider_banners');
-
-        if (!empty($data)) {
+        // Restore the form the admin submitted when the last save failed.
+        $data = $this->dataPersistor->get(self::PERSISTOR_KEY);
+        if (!empty($data) && is_array($data)) {
             $model = $this->collection->getNewEmptyItem();
             $model->setData($data);
             $this->loadedData[$model->getId()] = $model->getData();
             $this->loadedData[$model->getId()] = $this->convertValues($model, $this->loadedData[$model->getId()]);
 
-            $this->dataPersistor->clear('coullworks_banner_slider_banners');
+            $this->dataPersistor->clear(self::PERSISTOR_KEY);
         }
-
 
         return $this->loadedData ?? [];
     }
@@ -162,16 +169,5 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
         }
 
         return $data;
-    }
-
-    /**
-     * @param string $name
-     * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
-     */
-    public function getImageUrl(string $name): string
-    {
-        $mediaUrl = $this->_storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA);
-        return 'media/banner/image/'.$name;
     }
 }

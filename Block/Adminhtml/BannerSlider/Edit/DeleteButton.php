@@ -47,7 +47,7 @@ class DeleteButton extends GenericButton implements ButtonProviderInterface
         $data = [];
         if ($this->getModelId()) {
             $data = [
-                'label' => __('Delete Bannerslider'),
+                'label' => __('Delete Banner Slider'),
                 'class' => 'delete',
                 'on_click' => 'deleteConfirm(\'' . $this->getConfirmMessage() . '\', \'' . $this->getDeleteUrl()
                     . '\', {"data": {}})',

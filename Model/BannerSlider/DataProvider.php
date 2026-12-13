@@ -19,6 +19,10 @@ use Magento\Framework\App\Request\DataPersistorInterface;
  */
 class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
 {
+    /**
+     * Data persistor key written by Controller\Adminhtml\BannerSlider\Save after a failed save.
+     */
+    public const PERSISTOR_KEY = 'coullworks_banner_slider_bannerslider';
 
     /**
      * @var \CoullWorks\BannerSlider\Model\ResourceModel\BannerSlider\Collection
@@ -30,6 +34,9 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
      */
     protected $dataPersistor;
 
+    /**
+     * @var array|null
+     */
     protected $loadedData;
 
     /**
@@ -73,11 +80,15 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
             $this->loadedData[$model->getId()]['slides'] = $this->decodeSlides($model->getSlides());
         }
 
-        if (!empty($data)) {
+        // Restore the form the admin submitted when the last save failed.
+        $data = $this->dataPersistor->get(self::PERSISTOR_KEY);
+        if (!empty($data) && is_array($data)) {
             $model = $this->collection->getNewEmptyItem();
             $model->setData($data);
             $this->loadedData[$model->getId()] = $model->getData();
             $this->loadedData[$model->getId()]['slides'] = $this->decodeSlides($model->getSlides());
+
+            $this->dataPersistor->clear(self::PERSISTOR_KEY);
         }
 
         return $this->loadedData ?? [];

@@ -69,7 +69,7 @@ class Edit extends \CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider
         if ($id) {
             $model->load($id);
             if (!$model->getId()) {
-                $this->messageManager->addErrorMessage(__('This Bannerslider no longer exists.'));
+                $this->messageManager->addErrorMessage(__('This banner slider no longer exists.'));
                 /** @var \Magento\Backend\Model\View\Result\Redirect $resultRedirect */
                 $resultRedirect = $this->resultRedirectFactory->create();
                 return $resultRedirect->setPath('*/*/');

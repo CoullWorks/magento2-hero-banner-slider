@@ -21,7 +21,7 @@
 			<button name="add">
 				<url path="*/*/new"/>
 				<class>primary</class>
-				<label translate="true">Add new Banner Slider</label>
+				<label translate="true">Add New Banner Slider</label>
 			</button>
 		</buttons>
 	</settings>
@@ -110,13 +110,7 @@
 		<column name="slides">
 			<settings>
 				<filter>text</filter>
-				<label translate="true">Slide IDS</label>
-				<editor>
-					<editorType>text</editorType>
-					<validation>
-						<rule name="required-entry" xsi:type="boolean">false</rule>
-					</validation>
-				</editor>
+				<label translate="true">Slide IDs</label>
 			</settings>
 		</column>
 		<actionsColumn class="CoullWorks\BannerSlider\Ui\Component\Listing\Column\BannerSliderActions" name="actions">

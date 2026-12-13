@@ -28,7 +28,7 @@ class BannerSlider extends Template implements IdentityInterface, BlockInterface
 {
     use ChecksModuleEnabled;
 
-    const CACHE_TAG = 'banner_s';
+    public const CACHE_TAG = 'banner_s';
 
     /**
      * Cache tag shared with the banner model, so editing a banner refreshes the

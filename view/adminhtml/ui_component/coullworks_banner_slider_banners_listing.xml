@@ -21,7 +21,7 @@
 			<button name="add">
 				<url path="*/*/new"/>
 				<class>primary</class>
-				<label translate="true">Add new Banners</label>
+				<label translate="true">Add New Banner</label>
 			</button>
 		</buttons>
 	</settings>

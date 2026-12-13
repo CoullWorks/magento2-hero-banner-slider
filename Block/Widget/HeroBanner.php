@@ -31,7 +31,7 @@ class HeroBanner extends Template implements IdentityInterface, BlockInterface
      */
     private $htmlId;
 
-    const CACHE_TAG = 'banner_h';
+    public const CACHE_TAG = 'banner_h';
 
     protected $_cacheTag = self::CACHE_TAG;
 

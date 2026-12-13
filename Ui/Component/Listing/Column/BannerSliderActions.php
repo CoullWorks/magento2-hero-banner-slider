@@ -12,10 +12,12 @@ namespace CoullWorks\BannerSlider\Ui\Component\Listing\Column;
 
 class BannerSliderActions extends \Magento\Ui\Component\Listing\Columns\Column
 {
+    public const URL_PATH_EDIT = 'coullworks_banner_slider/bannerslider/edit';
+    public const URL_PATH_DELETE = 'coullworks_banner_slider/bannerslider/delete';
 
-    const URL_PATH_EDIT = 'coullworks_banner_slider/bannerslider/edit';
-    const URL_PATH_DELETE = 'coullworks_banner_slider/bannerslider/delete';
-    const URL_PATH_DETAILS = 'coullworks_banner_slider/bannerslider/details';
+    /**
+     * @var \Magento\Framework\UrlInterface
+     */
     protected $urlBuilder;
 
     /**

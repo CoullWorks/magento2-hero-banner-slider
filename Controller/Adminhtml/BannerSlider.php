@@ -13,23 +13,25 @@ namespace CoullWorks\BannerSlider\Controller\Adminhtml;
 use Magento\Backend\App\Action\Context;
 use Magento\Framework\App\Request\DataPersistorInterface;
 
-
 /**
  * Class BannerSlider
  * @package CoullWorks\BannerSlider\Controller\Adminhtml
  */
 abstract class BannerSlider extends \Magento\Backend\App\Action
 {
-
-    const ADMIN_RESOURCE = 'CoullWorks_BannerSlider::top_level';
     /**
-     * @var DataPersistorInterface|Registry
+     * Authorization level for the index, new and edit pages of this group.
+     */
+    public const ADMIN_RESOURCE = 'CoullWorks_BannerSlider::top_level';
+
+    /**
+     * @var DataPersistorInterface
      */
     protected $_coreRegistry;
 
     /**
      * @param Context $context
-     * @param Registry $coreRegistry
+     * @param DataPersistorInterface $coreRegistry
      */
     public function __construct(
         Context $context,
@@ -49,7 +51,7 @@ abstract class BannerSlider extends \Magento\Backend\App\Action
     {
         $resultPage->setActiveMenu(self::ADMIN_RESOURCE)
             ->addBreadcrumb(__('CoullWorks'), __('CoullWorks'))
-            ->addBreadcrumb(__('Bannerslider'), __('Bannerslider'));
+            ->addBreadcrumb(__('Banner Sliders'), __('Banner Sliders'));
         return $resultPage;
     }
 }

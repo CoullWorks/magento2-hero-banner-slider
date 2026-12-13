@@ -19,8 +19,11 @@ use Magento\Framework\App\Request\DataPersistorInterface;
  */
 abstract class Banners extends \Magento\Backend\App\Action
 {
+    /**
+     * Authorization level for the index, new and edit pages of this group.
+     */
+    public const ADMIN_RESOURCE = 'CoullWorks_BannerSlider::top_level';
 
-    const ADMIN_RESOURCE = 'CoullWorks_BannerSlider::top_level';
     /**
      * @var DataPersistorInterface
      */
