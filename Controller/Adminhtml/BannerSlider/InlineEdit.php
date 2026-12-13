@@ -11,12 +11,13 @@ declare(strict_types=1);
 namespace CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider;
 
 use CoullWorks\BannerSlider\Model\BannerSliderFactory;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 
 /**
  * Class InlineEdit
  * @package CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider
  */
-class InlineEdit extends \Magento\Backend\App\Action
+class InlineEdit extends \Magento\Backend\App\Action implements HttpPostActionInterface
 {
 
     /**
@@ -70,11 +71,16 @@ class InlineEdit extends \Magento\Backend\App\Action
                 foreach (array_keys($postItems) as $modelid) {
                     /** @var \CoullWorks\BannerSlider\Model\BannerSlider $model */
                     $model = $this->bannerSliderFactory->create()->load($modelid);
+                    if (!$model->getId()) {
+                        $messages[] = __('[Banner slider ID: %1] This banner slider no longer exists.', $modelid);
+                        $error = true;
+                        continue;
+                    }
                     try {
                         $model->setData(array_merge($model->getData(), $postItems[$modelid]));
                         $model->save();
                     } catch (\Exception $e) {
-                        $messages[] = "[Bannerslider ID: {$modelid}]  {$e->getMessage()}";
+                        $messages[] = __('[Banner slider ID: %1] %2', $modelid, $e->getMessage());
                         $error = true;
                     }
                 }

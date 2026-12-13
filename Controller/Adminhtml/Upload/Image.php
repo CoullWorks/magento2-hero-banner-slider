@@ -8,24 +8,19 @@
 
 declare(strict_types=1);
 
-namespace  CoullWorks\BannerSlider\Controller\Adminhtml\Upload;
-
+namespace CoullWorks\BannerSlider\Controller\Adminhtml\Upload;
 
 use Magento\Backend\App\Action\Context;
 use Magento\Catalog\Model\ImageUploader;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\Controller\ResultFactory;
-use Magento\Framework\Filesystem;
-use Magento\MediaStorage\Helper\File\Storage\Database;
-use Magento\MediaStorage\Model\File\UploaderFactory;
-use Magento\Store\Model\StoreManagerInterface;
-use Magento\Theme\Model\Design\Config\FileUploader\FileProcessor;
-use Psr\Log\LoggerInterface;
+use Magento\Framework\Controller\ResultInterface;
 
 /**
  * Class Image
  * @package CoullWorks\BannerSlider\Controller\Adminhtml\Upload
  */
-class Image extends \Magento\Backend\App\Action
+class Image extends \Magento\Backend\App\Action implements HttpPostActionInterface
 {
     /**
      * Authorization level for this action: uploading is part of saving a banner.
@@ -33,87 +28,39 @@ class Image extends \Magento\Backend\App\Action
     public const ADMIN_RESOURCE = 'CoullWorks_BannerSlider::Banners_save';
 
     /**
-     * Image uploader
+     * Upload field names the form is allowed to post files under.
+     */
+    private const ALLOWED_FIELDS = ['banner_image', 'banner_image_mobile'];
+
+    /**
+     * Image uploader (CoullWorks\BannerSlider\Model\ImageUpload virtual type, see etc/di.xml)
      *
      * @var ImageUploader
      */
-    protected $imageUploader;
+    private $imageUploader;
 
     /**
-     * Uploader factory
-     *
-     * @var UploaderFactory
-     */
-    private $uploaderFactory;
-
-    /**
-     * Media directory object (writable).
-     *
-     * @var \Magento\Framework\Filesystem\Directory\WriteInterface
-     */
-    protected $mediaDirectory;
-
-    /**
-     * Store manager
-     *
-     * @var StoreManagerInterface
-     */
-    protected $storeManager;
-
-    /**
-     * Core file storage database
-     *
-     * @var Database
-     */
-    protected $coreFileStorageDatabase;
-
-    /**
-     * @var LoggerInterface
-     */
-    protected $logger;
-
-    /**
-     * Upload constructor.
-     *
      * @param Context $context
      * @param ImageUploader $imageUploader
-     * @param UploaderFactory $uploaderFactory
-     * @param Filesystem $filesystem
-     * @param StoreManagerInterface $storeManager
-     * @param Database $coreFileStorageDatabase
-     * @param LoggerInterface $logger
-     * @throws \Magento\Framework\Exception\FileSystemException
      */
     public function __construct(
         Context $context,
-        ImageUploader $imageUploader,
-        UploaderFactory $uploaderFactory,
-        Filesystem $filesystem,
-        StoreManagerInterface $storeManager,
-        Database $coreFileStorageDatabase,
-        LoggerInterface $logger
-    )
-    {
+        ImageUploader $imageUploader
+    ) {
         parent::__construct($context);
         $this->imageUploader = $imageUploader;
-        $this->uploaderFactory = $uploaderFactory;
-        $this->mediaDirectory = $filesystem->getDirectoryWrite(\Magento\Framework\App\Filesystem\DirectoryList::MEDIA);
-        $this->storeManager = $storeManager;
-        $this->coreFileStorageDatabase = $coreFileStorageDatabase;
-        $this->logger = $logger;
     }
 
     /**
      * Upload file controller action
      *
-     * @return \Magento\Framework\Controller\ResultInterface
+     * @return ResultInterface
      */
-    public function execute()
+    public function execute(): ResultInterface
     {
-        $imageId = $this->_request->getParam('param_name', 'banner_image');
-        if(!$imageId)
-        {
-            $imageId = $this->_request->getParam('param_name', 'banner_image_mobile');
+        $imageId = (string) $this->getRequest()->getParam('param_name', 'banner_image');
+        if (!in_array($imageId, self::ALLOWED_FIELDS, true)) {
+            $imageId = 'banner_image';
         }
 
         try {

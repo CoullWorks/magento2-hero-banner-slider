@@ -12,13 +12,14 @@ namespace CoullWorks\BannerSlider\Controller\Adminhtml\Banners;
 
 use CoullWorks\BannerSlider\Model\BannersFactory;
 use Magento\Backend\App\Action\Context;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\Controller\Result\JsonFactory;
 
 /**
  * Class InlineEdit
  * @package CoullWorks\BannerSlider\Controller\Adminhtml\Banners
  */
-class InlineEdit extends \Magento\Backend\App\Action
+class InlineEdit extends \Magento\Backend\App\Action implements HttpPostActionInterface
 {
 
     /**
@@ -72,11 +73,16 @@ class InlineEdit extends \Magento\Backend\App\Action
                 foreach (array_keys($postItems) as $modelid) {
                     /** @var \CoullWorks\BannerSlider\Model\Banners $model */
                     $model = $this->bannersFactory->create()->load($modelid);
+                    if (!$model->getId()) {
+                        $messages[] = __('[Banner ID: %1] This banner no longer exists.', $modelid);
+                        $error = true;
+                        continue;
+                    }
                     try {
                         $model->setData(array_merge($model->getData(), $postItems[$modelid]));
                         $model->save();
                     } catch (\Exception $e) {
-                        $messages[] = "[Banners ID: {$modelid}]  {$e->getMessage()}";
+                        $messages[] = __('[Banner ID: %1] %2', $modelid, $e->getMessage());
                         $error = true;
                     }
                 }

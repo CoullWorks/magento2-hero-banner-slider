@@ -13,6 +13,7 @@ namespace CoullWorks\BannerSlider\Controller\Adminhtml\Banners;
 use CoullWorks\BannerSlider\Model\BannersFactory;
 use Magento\Backend\App\Action\Context;
 use Magento\Catalog\Model\ImageUploader;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\App\Request\DataPersistorInterface;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Store\Model\StoreManagerInterface;
@@ -21,13 +22,24 @@ use Magento\Store\Model\StoreManagerInterface;
  * Class Save
  * @package CoullWorks\BannerSlider\Controller\Adminhtml\Banners
  */
-class Save extends \Magento\Backend\App\Action
+class Save extends \Magento\Backend\App\Action implements HttpPostActionInterface
 {
 
     /**
      * Authorization level for this action.
      */
     public const ADMIN_RESOURCE = 'CoullWorks_BannerSlider::Banners_save';
+
+    /**
+     * Data persistor key used to restore the submitted form after a failed save.
+     */
+    public const PERSISTOR_KEY = 'coullworks_banner_slider_banners';
+
+    /**
+     * Relative media directory every stored banner image path must live under.
+     * Must match the basePath of the CoullWorks\BannerSlider\Model\ImageUpload virtual type in etc/di.xml.
+     */
+    public const IMAGE_BASE_PATH = 'banner/image/';
 
     /**
      * @param Context $context
@@ -63,7 +75,7 @@ class Save extends \Magento\Backend\App\Action
 
             $model = $this->bannersFactory->create()->load($id);
             if (!$model->getBannersId() && $id) {
-                $this->messageManager->addErrorMessage(__('This Banners no longer exists.'));
+                $this->messageManager->addErrorMessage(__('This banner no longer exists.'));
                 return $resultRedirect->setPath('*/*/');
             }
 
@@ -84,8 +96,8 @@ class Save extends \Magento\Backend\App\Action
             $model->setData($data);
             try {
                 $model->save();
-                $this->messageManager->addSuccessMessage(__('You saved the Banners.'));
-                $this->dataPersistor->clear('coullworks_banner_slider_banners');
+                $this->messageManager->addSuccessMessage(__('You saved the banner.'));
+                $this->dataPersistor->clear(self::PERSISTOR_KEY);
 
                 if ($this->getRequest()->getParam('back')) {
                     return $resultRedirect->setPath('*/*/edit', ['banners_id' => $model->getId()]);
@@ -94,8 +106,10 @@ class Save extends \Magento\Backend\App\Action
             } catch (LocalizedException $e) {
                 $this->messageManager->addErrorMessage($e->getMessage());
             } catch (\Exception $e) {
-                $this->messageManager->addExceptionMessage($e, __('Something went wrong while saving the Banners.'));
+                $this->messageManager->addExceptionMessage($e, __('Something went wrong while saving the banner.'));
             }
+
+            $this->dataPersistor->set(self::PERSISTOR_KEY, $data);
 
             return $resultRedirect->setPath('*/*/edit', ['banners_id' => $this->getRequest()->getParam('banners_id')]);
         }
@@ -128,13 +142,35 @@ class Save extends \Magento\Backend\App\Action
             return ltrim($this->imageUpload->moveFileFromTmp($field[0]['name'], true), '/');
         }
 
-        // (b) existing image kept unchanged
+        // (b) existing image kept unchanged. The uploader echoes the URL it was given back to us,
+        // so only accept it when it still resolves to a file under our own media directory;
+        // anything else (another host, a traversal, an absolute path) keeps the stored value.
         if (isset($field[0]['name']) && !isset($field[0]['tmp_name'])) {
-            $url = $field[0]['url'] ?? '';
-            return ltrim(str_replace([$mediaUrl, '/media/'], '', $url), '/');
+            $url = (string) ($field[0]['url'] ?? '');
+            $path = ltrim(str_replace([$mediaUrl, '/media/'], '', $url), '/');
+            if ($this->isStoredImagePath($path)) {
+                return $path;
+            }
         }
 
         // (c) no image in the payload
         return ltrim($existingImage, '/');
+    }
+
+    /**
+     * Whether a relative path points at a file under the module's image directory.
+     *
+     * @param string $path
+     * @return bool
+     */
+    private function isStoredImagePath(string $path): bool
+    {
+        if ($path === '' || !str_starts_with($path, self::IMAGE_BASE_PATH)) {
+            return false;
+        }
+        if (str_contains($path, '..') || str_contains($path, '\\') || str_contains($path, "\0")) {
+            return false;
+        }
+        return basename($path) !== '' && !str_ends_with($path, '/');
     }
 }

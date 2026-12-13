@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider;
 
 use CoullWorks\BannerSlider\Model\BannerSliderFactory;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\App\Request\DataPersistorInterface;
 use Magento\Framework\Exception\LocalizedException;
 
@@ -18,13 +19,18 @@ use Magento\Framework\Exception\LocalizedException;
  * Class Save
  * @package CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider
  */
-class Save extends \Magento\Backend\App\Action
+class Save extends \Magento\Backend\App\Action implements HttpPostActionInterface
 {
 
     /**
      * Authorization level for this action.
      */
     public const ADMIN_RESOURCE = 'CoullWorks_BannerSlider::BannerSlider_save';
+
+    /**
+     * Data persistor key used to restore the submitted form after a failed save.
+     */
+    public const PERSISTOR_KEY = 'coullworks_banner_slider_bannerslider';
 
     /**
      * @param \Magento\Backend\App\Action\Context $context
@@ -55,7 +61,7 @@ class Save extends \Magento\Backend\App\Action
             $data['slides'] = json_encode($data['slides'] ?? []);
             $model = $this->bannerSliderFactory->create()->load($id);
             if (!$model->getId() && $id) {
-                $this->messageManager->addErrorMessage(__('This Bannerslider no longer exists.'));
+                $this->messageManager->addErrorMessage(__('This banner slider no longer exists.'));
                 return $resultRedirect->setPath('*/*/');
             }
 
@@ -63,7 +69,8 @@ class Save extends \Magento\Backend\App\Action
 
             try {
                 $model->save();
-                $this->messageManager->addSuccessMessage(__('You saved the Bannerslider.'));
+                $this->messageManager->addSuccessMessage(__('You saved the banner slider.'));
+                $this->dataPersistor->clear(self::PERSISTOR_KEY);
 
                 if ($this->getRequest()->getParam('back')) {
                     return $resultRedirect->setPath('*/*/edit', ['bannerslider_id' => $model->getId()]);
@@ -72,10 +79,18 @@ class Save extends \Magento\Backend\App\Action
             } catch (LocalizedException $e) {
                 $this->messageManager->addErrorMessage($e->getMessage());
             } catch (\Exception $e) {
-                $this->messageManager->addExceptionMessage($e, __('Something went wrong while saving the Bannerslider.'));
+                $this->messageManager->addExceptionMessage(
+                    $e,
+                    __('Something went wrong while saving the banner slider.')
+                );
             }
 
-            return $resultRedirect->setPath('*/*/edit', ['bannerslider_id' => $this->getRequest()->getParam('bannerslider_id')]);
+            $this->dataPersistor->set(self::PERSISTOR_KEY, $data);
+
+            return $resultRedirect->setPath(
+                '*/*/edit',
+                ['bannerslider_id' => $this->getRequest()->getParam('bannerslider_id')]
+            );
         }
         return $resultRedirect->setPath('*/*/');
     }

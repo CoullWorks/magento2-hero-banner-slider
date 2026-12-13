@@ -76,7 +76,8 @@ class BannersActions extends \Magento\Ui\Component\Listing\Columns\Column
                             'confirm' => [
                                 'title' => __('Delete %1', $label),
                                 'message' => __('Are you sure you want to delete %1?', $label)
-                            ]
+                            ],
+                            'post' => true
                         ]
                     ];
                 }
