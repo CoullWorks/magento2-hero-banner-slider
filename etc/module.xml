@@ -13,7 +13,11 @@
     <module name="CoullWorks_BannerSlider">
         <sequence>
             <module name="Magento_Backend"/>
+            <module name="Magento_Catalog"/>
             <module name="Magento_Cms"/>
+            <module name="Magento_Config"/>
+            <module name="Magento_PageBuilder"/>
+            <module name="Magento_Store"/>
             <module name="Magento_Widget"/>
             <module name="Magento_Ui"/>
         </sequence>
