@@ -61,7 +61,7 @@ class Delete extends \CoullWorks\BannerSlider\Controller\Adminhtml\Banners imple
             try {
                 // init model and delete
                 $model = $this->bannersFactory->create();
-                $model->load($id);
+                $model->load(\CoullWorks\BannerSlider\Model\RequestId::from($id));
                 if (!$model->getId()) {
                     $this->messageManager->addErrorMessage(__('This banner no longer exists.'));
                     return $resultRedirect->setPath('*/*/');

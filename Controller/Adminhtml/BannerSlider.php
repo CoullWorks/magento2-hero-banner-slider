@@ -50,8 +50,8 @@ abstract class BannerSlider extends \Magento\Backend\App\Action
     public function initPage($resultPage)
     {
         $resultPage->setActiveMenu(self::ADMIN_RESOURCE)
-            ->addBreadcrumb(__('CoullWorks'), __('CoullWorks'))
-            ->addBreadcrumb(__('Banner Sliders'), __('Banner Sliders'));
+            ->addBreadcrumb((string) __('CoullWorks'), (string) __('CoullWorks'))
+            ->addBreadcrumb((string) __('Banner Sliders'), (string) __('Banner Sliders'));
         return $resultPage;
     }
 }

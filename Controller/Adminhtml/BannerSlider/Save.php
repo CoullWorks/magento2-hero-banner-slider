@@ -19,6 +19,8 @@ use Magento\Framework\Exception\LocalizedException;
 /**
  * Class Save
  * @package CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider
+ *
+ * @method \Magento\Framework\App\Request\Http getRequest()
  */
 class Save extends \Magento\Backend\App\Action implements HttpPostActionInterface
 {
@@ -59,12 +61,15 @@ class Save extends \Magento\Backend\App\Action implements HttpPostActionInterfac
 
         if ($data) {
             $id = $this->getRequest()->getParam('bannerslider_id');
-            $data = WritableFields::filter($data, WritableFields::BANNER_SLIDERS);
+            $data = WritableFields::filter(is_array($data) ? $data : [], WritableFields::BANNER_SLIDERS);
             $data['slides'] = json_encode($data['slides'] ?? []);
             if ($id) {
                 $data['bannerslider_id'] = $id;
             }
-            $model = $this->bannerSliderFactory->create()->load($id);
+            $model = $this->bannerSliderFactory->create();
+            if ($id) {
+                $model->load(\CoullWorks\BannerSlider\Model\RequestId::from($id));
+            }
             if (!$model->getId() && $id) {
                 $this->messageManager->addErrorMessage(__('This banner slider no longer exists.'));
                 return $resultRedirect->setPath('*/*/');

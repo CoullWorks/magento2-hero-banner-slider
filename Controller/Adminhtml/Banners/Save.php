@@ -21,6 +21,8 @@ use Magento\Store\Model\StoreManagerInterface;
 
 /**
  * Class Save
+ *
+ * @method \Magento\Framework\App\Request\Http getRequest()
  * @package CoullWorks\BannerSlider\Controller\Adminhtml\Banners
  */
 class Save extends \Magento\Backend\App\Action implements HttpPostActionInterface
@@ -73,12 +75,15 @@ class Save extends \Magento\Backend\App\Action implements HttpPostActionInterfac
 
         if ($data) {
             $id = $this->getRequest()->getParam('banners_id');
-            $data = WritableFields::filter($data, WritableFields::BANNERS);
+            $data = WritableFields::filter(is_array($data) ? $data : [], WritableFields::BANNERS);
             if ($id) {
                 $data['banners_id'] = $id;
             }
 
-            $model = $this->bannersFactory->create()->load($id);
+            $model = $this->bannersFactory->create();
+            if ($id) {
+                $model->load(\CoullWorks\BannerSlider\Model\RequestId::from($id));
+            }
             if (!$model->getBannersId() && $id) {
                 $this->messageManager->addErrorMessage(__('This banner no longer exists.'));
                 return $resultRedirect->setPath('*/*/');
@@ -132,26 +137,29 @@ class Save extends \Magento\Backend\App\Action implements HttpPostActionInterfac
      * The relative path is always returned with no leading slash so that
      * \CoullWorks\BannerSlider\Model\Data\Banners::getImageUrl() prepends the media base URL.
      *
-     * @param array|string|null $field The raw uploader field value from the POST payload.
+     * @param mixed $field The raw uploader field value from the POST payload.
      * @param string $existingImage The value currently stored on the model.
      * @param string $mediaUrl The store media base URL.
      * @return string
      */
-    private function resolveImagePath(array|string|null $field, string $existingImage, string $mediaUrl): string
+    private function resolveImagePath(mixed $field, string $existingImage, string $mediaUrl): string
     {
         // (a) newly uploaded temp file. Passing $returnRelativePath = true returns the
         // full "banner/image/<name>" path, which also lets Magento's media-gallery
         // synchronization plugin (on the shared Catalog ImageUploader) find the moved
         // file at the correct location instead of the media root (2.4.6+).
-        if (isset($field[0]['name'], $field[0]['tmp_name'])) {
-            return ltrim($this->imageUpload->moveFileFromTmp($field[0]['name'], true), '/');
+        $upload = is_array($field) && isset($field[0]) && is_array($field[0]) ? $field[0] : [];
+        $name = $upload['name'] ?? null;
+        if (is_string($name) && isset($upload['tmp_name'])) {
+            return ltrim($this->imageUpload->moveFileFromTmp($name, true), '/');
         }
 
         // (b) existing image kept unchanged. The uploader echoes the URL it was given back to us,
         // so only accept it when it still resolves to a file under our own media directory;
         // anything else (another host, a traversal, an absolute path) keeps the stored value.
-        if (isset($field[0]['name']) && !isset($field[0]['tmp_name'])) {
-            $url = (string) ($field[0]['url'] ?? '');
+        if ($name !== null && !isset($upload['tmp_name'])) {
+            $rawUrl = $upload['url'] ?? '';
+            $url = is_string($rawUrl) ? $rawUrl : '';
             $path = ltrim(str_replace([$mediaUrl, '/media/'], '', $url), '/');
             if ($this->isStoredImagePath($path)) {
                 return $path;

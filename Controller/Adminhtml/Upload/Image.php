@@ -58,10 +58,10 @@ class Image extends \Magento\Backend\App\Action implements HttpPostActionInterfa
      */
     public function execute(): ResultInterface
     {
-        $imageId = (string) $this->getRequest()->getParam('param_name', 'banner_image');
-        if (!in_array($imageId, self::ALLOWED_FIELDS, true)) {
-            $imageId = 'banner_image';
-        }
+        $requested = $this->getRequest()->getParam('param_name', 'banner_image');
+        $imageId = is_string($requested) && in_array($requested, self::ALLOWED_FIELDS, true)
+            ? $requested
+            : 'banner_image';
 
         try {
             $result = $this->imageUploader->saveFileToTmpDir($imageId);

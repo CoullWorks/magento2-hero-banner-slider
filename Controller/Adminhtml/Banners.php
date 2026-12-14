@@ -50,8 +50,8 @@ abstract class Banners extends \Magento\Backend\App\Action
     public function initPage($resultPage)
     {
         $resultPage->setActiveMenu(self::ADMIN_RESOURCE)
-            ->addBreadcrumb(__('CoullWorks'), __('CoullWorks'))
-            ->addBreadcrumb(__('Banners'), __('Banners'));
+            ->addBreadcrumb((string) __('CoullWorks'), (string) __('CoullWorks'))
+            ->addBreadcrumb((string) __('Banners'), (string) __('Banners'));
         return $resultPage;
     }
 }
