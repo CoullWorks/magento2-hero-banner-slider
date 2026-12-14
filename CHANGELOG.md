@@ -12,6 +12,8 @@ All notable changes to this project are documented here, based on
   both grids now send a POST with the form key.
 - The image uploader only accepts the two banner image fields, and a saved image path is
   confined to `banner/image/`.
+- The uploader checks the MIME type of an uploaded file as well as its extension
+  (`allowedMimeTypes` on the `ImageUpload` virtual type, as the core category uploader does).
 
 ### Added
 - A **Pause** button on the slider (WCAG 2.2.2) that stops the slider and, when tabs are

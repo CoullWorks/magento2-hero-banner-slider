@@ -56,6 +56,34 @@ class SaveTest extends TestCase
         }
     }
 
+    /**
+     * Magento\Framework\File\Uploader::checkMimeType() passes everything when
+     * the list is empty, so the extension check is the only gate unless the
+     * virtual type names the MIME types too (as the core category uploader does).
+     */
+    public function testUploaderChecksTheMimeTypeOfEveryAllowedExtension(): void
+    {
+        $arguments = $this->uploaderArguments();
+
+        self::assertArrayHasKey('allowedMimeTypes', $arguments, 'allowedMimeTypes missing: only the extension is checked');
+        self::assertIsArray($arguments['allowedMimeTypes']);
+        self::assertNotEmpty($arguments['allowedMimeTypes']);
+
+        foreach ($arguments['allowedMimeTypes'] as $mimeType) {
+            self::assertStringStartsWith('image/', $mimeType, $mimeType . ' is not an image MIME type');
+        }
+
+        $expected = ['jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'gif' => 'image/gif', 'png' => 'image/png'];
+        foreach ($arguments['allowedExtensions'] as $extension) {
+            self::assertArrayHasKey(strtolower($extension), $expected, 'add the MIME type for .' . $extension . ' to this test');
+            self::assertContains(
+                $expected[strtolower($extension)],
+                $arguments['allowedMimeTypes'],
+                'no MIME type listed for .' . $extension
+            );
+        }
+    }
+
     public function testSaveAndUploadControllersShareTheUploaderVirtualType(): void
     {
         $xml = $this->diXml();
@@ -88,7 +116,7 @@ class SaveTest extends TestCase
             self::assertSame('Magento\\Catalog\\Model\\ImageUploader', (string) $virtualType['type']);
             foreach ($virtualType->arguments->argument as $argument) {
                 $name = (string) $argument['name'];
-                if ($name === 'allowedExtensions') {
+                if ($name === 'allowedExtensions' || $name === 'allowedMimeTypes') {
                     $arguments[$name] = [];
                     foreach ($argument->item as $item) {
                         $arguments[$name][] = (string) $item;
