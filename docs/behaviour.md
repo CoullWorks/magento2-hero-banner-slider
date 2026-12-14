@@ -7,9 +7,9 @@ The slider uses the Slick carousel with settings you cannot change in the admin:
 | Behaviour | Value |
 |---|---|
 | Slides shown at once | 1 |
-| Autoplay | On, every 4500 ms |
-| Transition | Fade |
-| Arrows | On, unless tabs are shown |
+| Autoplay | On, every 4500 ms, with a Pause button for the visitor. Off when the device asks for reduced motion |
+| Transition | Fade. Instant when the device asks for reduced motion |
+| Arrows | On, unless tabs are shown. Labelled "Previous slide" and "Next slide" |
 | Dots | Off |
 
 ![A slider with arrows](screenshots/hero-banner-slider-slider-arrows-1280.webp)
@@ -76,4 +76,10 @@ A banner that is switched off is not offered in a slider's Slides list, and a ba
 
 ## Accessibility
 
-The image alt text and link title are the banner name. Images decode asynchronously. The slider autoplays and cannot be paused or switched off, and it does not read the reduced motion preference. If that matters for your audience, use a single Hero Banner instead.
+The image alt text and link title are the banner name. Images decode asynchronously.
+
+The slider is a named region (`role="region"`, described as a carousel) that takes its name from the slider, so a screen reader announces it. A **Pause** button sits at the bottom right of the slider. It stops the slider and, when tabs are shown, the tabs strip too, and becomes **Play**. The arrows have the labels "Previous slide" and "Next slide", and the Left and Right arrow keys move the slides when focus is inside the slider. Hovering or focusing the slider also holds it.
+
+When the visitor's device asks for reduced motion, the slider does not autoplay, there is no fade, there is no Pause button because there is nothing to pause, and the parallax image stays still.
+
+There is no admin setting for any of this. If you need a page with no slider at all, use a single Hero Banner.

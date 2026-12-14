@@ -29,7 +29,7 @@ Your role lacks a resource. See [Permissions and roles](permissions.md). After 2
 
 ## The slider autoplays and I want it to stop
 
-Not possible, the behaviour is fixed. See [How it behaves](behaviour.md).
+A visitor can press the **Pause** button at the bottom right of the slider, and a device set to reduced motion never autoplays. There is no admin setting to turn autoplay off. See [How it behaves](behaviour.md).
 
 ## It does not work on Hyvä
 

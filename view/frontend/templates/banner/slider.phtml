@@ -16,7 +16,8 @@ $sliderId = $block->getHtmlId();
 $tabsId = $block->getTabsHtmlId();
 ?>
 <?php if ($slides) : ?>
-    <div id="<?= $escaper->escapeHtmlAttr($sliderId); ?>" class="slider <?= $escaper->escapeHtmlAttr($block->getClass()); ?>">
+    <?php // APG carousel pattern: a named region so assistive technology announces the slider. ?>
+    <div id="<?= $escaper->escapeHtmlAttr($sliderId); ?>" class="slider <?= $escaper->escapeHtmlAttr($block->getClass()); ?>" role="region" aria-roledescription="<?= $escaper->escapeHtmlAttr(__('carousel')); ?>" aria-label="<?= $escaper->escapeHtmlAttr((string)$slider->getSliderName() !== '' ? $slider->getSliderName() : __('Banner slider')); ?>">
         <?php foreach ($slides as $slideIndex => $slide) : ?>
             <?php
             /** @var $slide \CoullWorks\BannerSlider\Api\Data\BannersInterface */

@@ -265,6 +265,11 @@ class BannerSlider extends Template implements IdentityInterface, BlockInterface
     }
 
     /**
+     * Slick options for the main slider.
+     *
+     * `autoplayControl` is not a Slick option: slider.js reads it and adds a Pause/Play button
+     * (WCAG 2.2.2) that also pauses the tabs strip named in `asNavFor`.
+     *
      * @return false|string
      */
     public function getSliderConfig()
@@ -274,6 +279,7 @@ class BannerSlider extends Template implements IdentityInterface, BlockInterface
             'slidesToScroll' => 1,
             'autoplay' => true,
             'autoplaySpeed' => 4500,
+            'autoplayControl' => true,
             'arrows' => $this->showTabs() ? false : true,
             'fade' => true,
         ];

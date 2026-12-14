@@ -10,6 +10,7 @@
 | `.slide` | One slide in a slider |
 | `.overlay` and `.overlay .inner` | The overlay layer and its content box |
 | `.tabs` and `.tab` | The tabs strip and one tab (a `h4` with the banner name) |
+| `.cw-slider-autoplay-toggle` | The Pause/Play button inside a slider |
 | `.full-width`, `.full-height` | Added by Full Width and Full Page Height |
 | `.is-parallax` and `.img-parallax` | Added by Parallax, on the wrapper and the `<picture>` |
 | `.slick-*` | Slick's own classes |

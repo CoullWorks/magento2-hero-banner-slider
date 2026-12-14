@@ -41,8 +41,8 @@ thumbnail navigation.
 - **Responsive images** — separate desktop and mobile images via `<picture>`.
 - **Layouts** — full width, full page height, and a **parallax** effect, per placement.
 - **Overlay content** — a WYSIWYG overlay per banner (headings, copy, buttons).
-- **Slider carousel** — autoplay, fade, and optional thumbnail tabs (Slick), **self-hosted
-  — no third-party CDN**.
+- **Slider carousel** — autoplay with a visitor Pause button, fade, and optional thumbnail
+  tabs (Slick), **self-hosted — no third-party CDN**. Honours `prefers-reduced-motion`.
 - Built for **Magento 2.4.7–2.4.9 / PHP 8.2–8.5** with typed, DI-clean code.
 
 ## Install
