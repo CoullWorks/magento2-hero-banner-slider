@@ -21,18 +21,25 @@ use Magento\Store\Model\StoreManagerInterface;
  */
 class Banners extends \Magento\Framework\Api\AbstractExtensibleObject implements BannersInterface
 {
-
+    use TypedValues;
 
     /**
      * @var StoreManagerInterface
      */
     private $_storeManager;
 
+    /**
+     * @param StoreManagerInterface $storeManager
+     * @param \Magento\Framework\Api\ExtensionAttributesFactory $extensionFactory
+     * @param \Magento\Framework\Api\AttributeValueFactory $attributeValueFactory
+     * @param array<string, mixed> $data
+     */
     public function __construct(
         StoreManagerInterface $storeManager,
         \Magento\Framework\Api\ExtensionAttributesFactory $extensionFactory,
-        \Magento\Framework\Api\AttributeValueFactory $attributeValueFactory, $data = [])
-    {
+        \Magento\Framework\Api\AttributeValueFactory $attributeValueFactory,
+        array $data = []
+    ) {
         parent::__construct($extensionFactory, $attributeValueFactory, $data);
 
         $this->_storeManager = $storeManager;
@@ -44,7 +51,7 @@ class Banners extends \Magento\Framework\Api\AbstractExtensibleObject implements
      */
     public function getBannersId()
     {
-        return $this->_get(self::BANNERS_ID);
+        return $this->stringValue(self::BANNERS_ID);
     }
 
     /**
@@ -64,7 +71,7 @@ class Banners extends \Magento\Framework\Api\AbstractExtensibleObject implements
      */
     public function getEnabled()
     {
-        return $this->_get(self::ENABLED);
+        return $this->boolValue(self::ENABLED);
     }
 
     /**
@@ -83,7 +90,7 @@ class Banners extends \Magento\Framework\Api\AbstractExtensibleObject implements
      */
     public function getBannerName()
     {
-        return $this->_get(self::BANNER_NAME);
+        return $this->stringValue(self::BANNER_NAME);
     }
 
     /**
@@ -102,7 +109,9 @@ class Banners extends \Magento\Framework\Api\AbstractExtensibleObject implements
      */
     public function getExtensionAttributes()
     {
-        return $this->_getExtensionAttributes();
+        $extension = $this->_getExtensionAttributes();
+
+        return $extension instanceof \CoullWorks\BannerSlider\Api\Data\BannersExtensionInterface ? $extension : null;
     }
 
     /**
@@ -122,7 +131,7 @@ class Banners extends \Magento\Framework\Api\AbstractExtensibleObject implements
      */
     public function getShowBannerOverlay()
     {
-        return $this->_get(self::SHOW_BANNER_OVERLAY);
+        return $this->stringValue(self::SHOW_BANNER_OVERLAY);
     }
 
     /**
@@ -141,7 +150,7 @@ class Banners extends \Magento\Framework\Api\AbstractExtensibleObject implements
      */
     public function getBannerOverlayContent()
     {
-        return $this->_get(self::BANNER_OVERLAY_CONTENT);
+        return $this->stringValue(self::BANNER_OVERLAY_CONTENT);
     }
 
     /**
@@ -160,7 +169,7 @@ class Banners extends \Magento\Framework\Api\AbstractExtensibleObject implements
      */
     public function getBannerImage()
     {
-        return $this->_get(self::BANNER_IMAGE);
+        return $this->stringValue(self::BANNER_IMAGE);
     }
 
     /**
@@ -179,7 +188,7 @@ class Banners extends \Magento\Framework\Api\AbstractExtensibleObject implements
      */
     public function getBannerImageMobile()
     {
-        return $this->_get(self::BANNER_IMAGE_MOBILE);
+        return $this->stringValue(self::BANNER_IMAGE_MOBILE);
     }
 
     /**
@@ -232,7 +241,7 @@ class Banners extends \Magento\Framework\Api\AbstractExtensibleObject implements
      */
     public function getBannerLink()
     {
-        return $this->_get(self::BANNER_LINK);
+        return $this->stringValue(self::BANNER_LINK);
     }
 
     /**

@@ -22,9 +22,15 @@ use CoullWorks\BannerSlider\Api\Data\BannerSliderInterfaceFactory;
 class BannerSlider extends \Magento\Framework\Model\AbstractModel implements IdentityInterface
 {
 
+    /**
+     * @var DataObjectHelper
+     */
     protected $dataObjectHelper;
 
     protected $_eventPrefix = 'coullworks_banner_slider_bannerslider';
+    /**
+     * @var BannerSliderInterfaceFactory
+     */
     protected $bannersliderDataFactory;
 
 
@@ -35,7 +41,7 @@ class BannerSlider extends \Magento\Framework\Model\AbstractModel implements Ide
      * @param DataObjectHelper $dataObjectHelper
      * @param \CoullWorks\BannerSlider\Model\ResourceModel\BannerSlider $resource
      * @param \CoullWorks\BannerSlider\Model\ResourceModel\BannerSlider\Collection $resourceCollection
-     * @param array $data
+     * @param array<string, mixed> $data
      */
     public function __construct(
         \Magento\Framework\Model\Context $context,
@@ -57,7 +63,7 @@ class BannerSlider extends \Magento\Framework\Model\AbstractModel implements Ide
      */
     public function getDataModel()
     {
-        $bannersliderData = $this->getData();
+        $bannersliderData = (array) $this->getData();
 
         $bannersliderDataObject = $this->bannersliderDataFactory->create();
         $this->dataObjectHelper->populateWithArray(
@@ -76,6 +82,18 @@ class BannerSlider extends \Magento\Framework\Model\AbstractModel implements Ide
      */
     public function getIdentities()
     {
-        return [\CoullWorks\BannerSlider\Block\Widget\BannerSlider::CACHE_TAG . '_' . $this->getId()];
+        return [sprintf('%s_%s', \CoullWorks\BannerSlider\Block\Widget\BannerSlider::CACHE_TAG, $this->idString())];
+    }
+
+    /**
+     * The entity id as a string, empty for a model that has not been saved.
+     *
+     * @return string
+     */
+    private function idString(): string
+    {
+        $id = $this->getId();
+
+        return is_scalar($id) ? (string) $id : '';
     }
 }

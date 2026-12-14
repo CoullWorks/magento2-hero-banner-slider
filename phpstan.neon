@@ -1,10 +1,26 @@
 # Run from a Magento root that has this module installed (magento/framework must resolve):
 #   vendor/bin/phpstan analyse -c app/code/CoullWorks/BannerSlider/phpstan.neon
+# (or from the module directory: ../../../../vendor/bin/phpstan analyse -c phpstan.neon)
+# The include path assumes the module lives at <root>/app/code/CoullWorks/BannerSlider.
+includes:
+    - ../../../../vendor/bitexpert/phpstan-magento/extension.neon
 parameters:
-    level: 4
+    level: 9
+    magento:
+        magentoRoot: %rootDir%/../../..
     paths:
         - Block
         - Model
         - Controller
     excludePaths:
         - view/frontend/web/js/vendor/*
+    ignoreErrors:
+        # Known and deliberate, not a baseline. The admin Save, Edit, Delete and InlineEdit
+        # controllers call load()/save()/delete() on the AbstractModel (the only place the
+        # extension rule fires). Moving them to BannersRepositoryInterface and
+        # BannerSliderRepositoryInterface changes how a save and a load report failure to the
+        # admin, so it is left for a separate change with its own browser check.
+        # Scoped to controllers only, so the rule still guards Block and Model.
+        -
+            identifier: bitExpertMagento.abstractModelUseServiceContract
+            path: Controller/Adminhtml/*

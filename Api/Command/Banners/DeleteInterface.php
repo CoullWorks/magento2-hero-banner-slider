@@ -18,7 +18,7 @@ interface DeleteInterface {
 
     /**
      * @param \CoullWorks\BannerSlider\Api\Data\BannersInterface $banners
-     * @return \CoullWorks\BannerSlider\Api\Data\BannersInterface
+     * @return bool
      */
     public function execute(\CoullWorks\BannerSlider\Api\Data\BannersInterface $banners);
 }

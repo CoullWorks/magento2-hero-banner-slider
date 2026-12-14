@@ -102,7 +102,7 @@ class BannerSliderRepository implements BannerSliderRepositoryInterface
     public function delete(
         \CoullWorks\BannerSlider\Api\Data\BannerSliderInterface $banners
     ) {
-        $this->_delete->execute($banners);
+        return $this->_delete->execute($banners);
     }
 
     /**
@@ -110,6 +110,6 @@ class BannerSliderRepository implements BannerSliderRepositoryInterface
      */
     public function deleteById($bannersId)
     {
-        $this->_deleteById->execute($bannersId);
+        return $this->_deleteById->execute($bannersId);
     }
 }

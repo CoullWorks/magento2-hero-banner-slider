@@ -38,7 +38,7 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
     protected $dataPersistor;
 
     /**
-     * @var array|null
+     * @var array<int|string, array<mixed>>|null
      */
     protected $loadedData;
 
@@ -73,8 +73,8 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
      * @param \Magento\Store\Model\StoreManagerInterface $storeManager
      * @param Filesystem $filesystem
      * @param Mime $mime
-     * @param array $meta
-     * @param array $data
+     * @param array<string, mixed> $meta
+     * @param array<string, mixed> $data
      * @throws \Magento\Framework\Exception\FileSystemException
      */
     public function __construct(
@@ -102,39 +102,38 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
     /**
      * Get data
      *
-     * @return array
+     * @return array<int|string, array<mixed>>
      */
     public function getData(): array
     {
-        if (isset($this->loadedData)) {
+        if ($this->loadedData !== null) {
             return $this->loadedData;
         }
-        $items = $this->collection->getItems();
-        foreach ($items as $model) {
-            $this->loadedData[$model->getId()] = $model->getData();
-            $this->loadedData[$model->getId()] = $this->convertValues($model, $this->loadedData[$model->getId()]);
-
+        $loaded = [];
+        foreach ($this->collection->getItems() as $model) {
+            $loaded[$model->getId()] = $this->convertValues($model, (array) $model->getData());
         }
         // Restore the form the admin submitted when the last save failed.
         $data = $this->dataPersistor->get(self::PERSISTOR_KEY);
         if (!empty($data) && is_array($data)) {
             $model = $this->collection->getNewEmptyItem();
             $model->setData($data);
-            $this->loadedData[$model->getId()] = $model->getData();
-            $this->loadedData[$model->getId()] = $this->convertValues($model, $this->loadedData[$model->getId()]);
+            $loaded[$model->getId()] = $this->convertValues($model, (array) $model->getData());
 
             $this->dataPersistor->clear(self::PERSISTOR_KEY);
         }
 
-        return $this->loadedData ?? [];
+        $this->loadedData = $loaded;
+
+        return $this->loadedData;
     }
 
     /**
-     * @param \CoullWorks\BannerSlider\Model\Banners $model
-     * @param array $data
-     * @return array
+     * @param \Magento\Framework\DataObject $model
+     * @param array<mixed> $data
+     * @return array<mixed>
      */
-    private function convertValues($model, array $data): array
+    private function convertValues(\Magento\Framework\DataObject $model, array $data): array
     {
         $imageAttributes = [
             'banner_image_mobile',
@@ -142,7 +141,6 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
         ];
 
         foreach ($imageAttributes as $attribute) {
-
             if (!isset($data[$attribute])) {
                 continue;
             }
@@ -150,21 +148,28 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
             unset($data[$attribute]);
 
             $fileName = $model->getData($attribute);
+            if (!is_string($fileName)) {
+                continue;
+            }
             $path = $this->_mediaDirectory->getAbsolutePath($fileName);
 
-
             if ($this->_mediaDirectory->isExist($fileName)) {
-
                 $stat = $this->_mediaDirectory->stat($fileName);
                 $mime = $this->_mime->getMimeType($path);
 
-                // phpcs:ignore Magento2.Functions.DiscouragedFunction
-                $data[$attribute][0]['name'] = basename($fileName);
+                $dataModel = $model instanceof \CoullWorks\BannerSlider\Model\Banners
+                    ? $model->getDataModel()
+                    : null;
 
-                $data[$attribute][0]['url'] = $model->getDataModel()->getImageUrl($attribute);
-
-                $data[$attribute][0]['size'] = isset($stat) ? $stat['size'] : 0;
-                $data[$attribute][0]['type'] = $mime;
+                $data[$attribute] = [[
+                    // phpcs:ignore Magento2.Functions.DiscouragedFunction
+                    'name' => basename($fileName),
+                    'url' => $dataModel instanceof \CoullWorks\BannerSlider\Model\Data\Banners
+                        ? $dataModel->getImageUrl($attribute)
+                        : false,
+                    'size' => $stat['size'],
+                    'type' => $mime,
+                ]];
             }
         }
 

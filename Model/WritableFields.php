@@ -16,7 +16,7 @@ namespace CoullWorks\BannerSlider\Model;
  * Allow-lists of the columns the admin Save and InlineEdit actions may write,
  * so an extra key in a crafted POST never reaches the model.
  */
-final class WritableFields
+class WritableFields
 {
     /** Writable columns of coullworks_banner_slider_banners, without the primary key. */
     public const BANNERS = [

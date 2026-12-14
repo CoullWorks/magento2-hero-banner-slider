@@ -12,7 +12,6 @@ namespace CoullWorks\BannerSlider\Model\Command\Banners;
 
 use Magento\Framework\Api\ExtensionAttribute\JoinProcessorInterface;
 use Magento\Framework\Api\SearchCriteria\CollectionProcessorInterface;
-use CoullWorks\BannerSlider\Model\BannersFactory ;
 use CoullWorks\BannerSlider\Api\Data\BannersSearchResultsInterfaceFactory;
 
 use CoullWorks\BannerSlider\Model\ResourceModel\Banners\CollectionFactory as BannersCollectionFactory;
@@ -48,14 +47,12 @@ class GetList implements \CoullWorks\BannerSlider\Api\Command\Banners\GetListInt
      * @param JoinProcessorInterface $extensionAttributesJoinProcessor
      * @param CollectionProcessorInterface $collectionProcessor
      * @param BannersSearchResultsInterfaceFactory $searchResultsFactory
-     * @param BannersFactory $bannersFactory
      */
     public  function  __construct(
         BannersCollectionFactory $bannersCollectionFactory,
         JoinProcessorInterface $extensionAttributesJoinProcessor,
         CollectionProcessorInterface $collectionProcessor,
-        BannersSearchResultsInterfaceFactory $searchResultsFactory,
-        BannersFactory $bannersFactory
+        BannersSearchResultsInterfaceFactory $searchResultsFactory
     )
     {
         $this->_bannersCollectionFactory = $bannersCollectionFactory;
@@ -66,7 +63,7 @@ class GetList implements \CoullWorks\BannerSlider\Api\Command\Banners\GetListInt
 
     /**
      * @param \Magento\Framework\Api\SearchCriteriaInterface $criteria
-     * @return \CoullWorks\BannerSlider\Api\Data\BannersInterface|\CoullWorks\BannerSlider\Api\Data\BannersSearchResultsInterface
+     * @return \CoullWorks\BannerSlider\Api\Data\BannersSearchResultsInterface
      */
     public function execute(\Magento\Framework\Api\SearchCriteriaInterface $criteria) {
 
@@ -84,7 +81,9 @@ class GetList implements \CoullWorks\BannerSlider\Api\Command\Banners\GetListInt
 
         $items = [];
         foreach ($collection as $model) {
-            $items[] = $model->getDataModel();
+            if ($model instanceof \CoullWorks\BannerSlider\Model\Banners) {
+                $items[] = $model->getDataModel();
+            }
         }
 
         $searchResults->setItems($items);

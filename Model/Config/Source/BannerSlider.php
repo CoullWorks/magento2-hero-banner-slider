@@ -44,7 +44,7 @@ class BannerSlider implements OptionSourceInterface {
     }
 
     /**
-     * @return array
+     * @return array<int, array{label: string|null, value: string|null}>
      * @throws \Magento\Framework\Exception\LocalizedException
      */
     public function toOptionArray()

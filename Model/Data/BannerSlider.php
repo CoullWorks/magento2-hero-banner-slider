@@ -18,6 +18,7 @@ use CoullWorks\BannerSlider\Api\Data\BannerSliderInterface;
  */
 class BannerSlider extends \Magento\Framework\Api\AbstractExtensibleObject implements BannerSliderInterface
 {
+    use TypedValues;
 
     /**
      * Get bannerslider_id
@@ -25,7 +26,7 @@ class BannerSlider extends \Magento\Framework\Api\AbstractExtensibleObject imple
      */
     public function getBannersliderId()
     {
-        return $this->_get(self::BANNERSLIDER_ID);
+        return $this->stringValue(self::BANNERSLIDER_ID);
     }
 
     /**
@@ -44,12 +45,12 @@ class BannerSlider extends \Magento\Framework\Api\AbstractExtensibleObject imple
      */
     public function getEnabled()
     {
-        return $this->_get(self::ENABLED);
+        return $this->boolValue(self::ENABLED);
     }
 
     /**
      * Set enabled
-     * @param string $bannerEnabled
+     * @param string $bannerSliderEnabled
      * @return \CoullWorks\BannerSlider\Api\Data\BannerSliderInterface
      */
     public function setEnabled($bannerSliderEnabled)
@@ -63,7 +64,7 @@ class BannerSlider extends \Magento\Framework\Api\AbstractExtensibleObject imple
      */
     public function getSliderName()
     {
-        return $this->_get(self::SLIDER_NAME);
+        return $this->stringValue(self::SLIDER_NAME);
     }
 
     /**
@@ -82,7 +83,9 @@ class BannerSlider extends \Magento\Framework\Api\AbstractExtensibleObject imple
      */
     public function getExtensionAttributes()
     {
-        return $this->_getExtensionAttributes();
+        $extension = $this->_getExtensionAttributes();
+
+        return $extension instanceof \CoullWorks\BannerSlider\Api\Data\BannerSliderExtensionInterface ? $extension : null;
     }
 
     /**
@@ -102,7 +105,7 @@ class BannerSlider extends \Magento\Framework\Api\AbstractExtensibleObject imple
      */
     public function getSlides()
     {
-        return $this->_get(self::SLIDES);
+        return $this->stringValue(self::SLIDES);
     }
 
     /**

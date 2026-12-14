@@ -18,7 +18,7 @@ interface DeleteByIdInterface {
 
     /**
      * @param $bannersId
-     * @return \CoullWorks\BannerSlider\Api\Data\BannersInterface
+     * @return bool
      */
     public function execute($bannersId);
 }

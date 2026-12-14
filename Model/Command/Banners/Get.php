@@ -45,7 +45,7 @@ class Get implements \CoullWorks\BannerSlider\Api\Command\Banners\GetInterface {
     }
 
     /**
-     * @param $bannersId
+     * @param int|string $bannersId
      * @return \CoullWorks\BannerSlider\Api\Data\BannersInterface
      * @throws NoSuchEntityException
      */
