@@ -35,7 +35,7 @@ jobs:
           composer global config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
           composer global require --no-interaction --no-progress squizlabs/php_codesniffer "magento/magento-coding-standard:>=32"
           echo "${COMPOSER_HOME:-$HOME/.composer}/vendor/bin" >> "$GITHUB_PATH"
-      - run: phpcs --standard=phpcs.xml --report=full . || true
+      - run: phpcs -n --standard=phpcs.xml --report=full .
 
   composer-validate:
     name: composer validate
@@ -62,7 +62,6 @@ jobs:
   unit-tests:
     name: Unit tests (needs Magento keys)
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - name: Check for Magento repo keys

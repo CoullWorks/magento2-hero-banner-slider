@@ -21,7 +21,7 @@ interface GetListInterface {
 
     /**
      * @param SearchCriteriaInterface $criteria
-     * @return BannerSliderInterface
+     * @return \CoullWorks\BannerSlider\Api\Data\BannerSliderSearchResultsInterface
      */
     public function execute(SearchCriteriaInterface $criteria);
 }

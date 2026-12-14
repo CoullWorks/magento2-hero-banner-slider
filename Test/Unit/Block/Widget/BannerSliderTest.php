@@ -97,4 +97,18 @@ class BannerSliderTest extends TestCase
         self::assertStringNotContainsString('.tabs', $this->block->getSliderConfig());
         self::assertStringNotContainsString('.slider', $this->block->getTabsConfig());
     }
+
+    public function testSliderConfigRequestsAutoplayControl(): void
+    {
+        $config = json_decode($this->block->getSliderConfig(), true);
+
+        self::assertTrue($config['autoplayControl']);
+    }
+
+    public function testTabsConfigDoesNotRequestAutoplayControl(): void
+    {
+        $config = json_decode($this->block->getTabsConfig(), true);
+
+        self::assertArrayNotHasKey('autoplayControl', $config);
+    }
 }

@@ -47,13 +47,12 @@ class DeleteById implements \CoullWorks\BannerSlider\Api\Command\BannerSlider\De
     }
 
     /**
-     * @param $bannerSliderId
-     * @return bool|BannerSliderInterface
+     * @param int|string $bannerSliderId
+     * @return bool
      * @throws CouldNotDeleteException
      * @throws NoSuchEntityException
      */
-    public function execute($bannerSliderId
-    )
+    public function execute($bannerSliderId)
     {
         $bannerSliderModel = $this->_get->execute($bannerSliderId);
         return $this->_delete->execute($bannerSliderModel);

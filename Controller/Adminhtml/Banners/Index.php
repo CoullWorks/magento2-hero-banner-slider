@@ -22,6 +22,9 @@ class Index extends \Magento\Backend\App\Action
      */
     public const ADMIN_RESOURCE = 'CoullWorks_BannerSlider::Banners_view';
 
+    /**
+     * @var \Magento\Framework\View\Result\PageFactory
+     */
     protected $resultPageFactory;
 
     /**
@@ -46,7 +49,7 @@ class Index extends \Magento\Backend\App\Action
     public function execute()
     {
         $resultPage = $this->resultPageFactory->create();
-            $resultPage->getConfig()->getTitle()->prepend(__("Banners"));
+            $resultPage->getConfig()->getTitle()->prepend((string) __('Banners'));
             return $resultPage;
     }
 }

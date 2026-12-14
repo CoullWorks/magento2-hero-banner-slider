@@ -6,7 +6,7 @@ A banner is one image, with optional link and overlay content. Banners are reusa
 
 ![The Banners grid with five banners](screenshots/hero-banner-slider-banners-grid-1280.webp)
 
-*The Banners grid: ID, name and an Action column, with Add new Banners at the top.*
+*The Banners grid: ID, name and an Action column, with Add New Banner at the top.*
 
 
 The grid has the standard Magento toolbar: **Filters**, a **Default View** bookmark menu, **Columns**, and paging. There is no keyword search box and no mass actions.
@@ -19,9 +19,9 @@ The grid has the standard Magento toolbar: **Filters**, a **Default View** bookm
 
 *Columns shows or hides each column and changes their order.*
 
-## Add new Banners
+## Add New Banner
 
-The orange **Add new Banners** button opens an empty [banner form](#the-banner-form).
+The orange **Add New Banner** button opens an empty [banner form](#the-banner-form).
 
 ## Selection column
 
@@ -64,7 +64,7 @@ Click a row to edit its name in the grid. Press **Save** to store it. Only the b
 
 ## The banner form
 
-Press **Add new Banners**, or **Edit** on a row. The form has two groups: **General** (enabled, link, name and both images) and **Content** (the overlay).
+Press **Add New Banner**, or **Edit** on a row. The form has two groups: **General** (enabled, link, name and both images) and **Content** (the overlay).
 
 ![The banner edit form with General and Content groups](screenshots/hero-banner-slider-banner-form-1280.webp)
 
@@ -137,11 +137,11 @@ A WYSIWYG editor for the text over the image: headings, copy and buttons. It sup
 | Button | What it does |
 |---|---|
 | **Back** | Returns to the grid. Unsaved changes are lost |
-| **Delete Banners** | Only on an existing banner. Asks first, then removes it |
+| **Delete Banner** | Only on an existing banner. Asks first, then removes it |
 | **Save and Continue Edit** | Saves and stays on the form |
-| **Save Banners** | Saves and returns to the grid |
+| **Save Banner** | Saves and returns to the grid |
 
-![The form toolbar with Back, Delete Banners, Save and Continue Edit and Save Banners](screenshots/hero-banner-slider-banner-form-1280.webp)
+![The form toolbar with Back, Delete Banner, Save and Continue Edit and Save Banner](screenshots/hero-banner-slider-banner-form-1280.webp)
 
 *The four buttons at the top of the form.*
 
@@ -153,20 +153,20 @@ A banner that is deleted while a slider still lists it is skipped on the storefr
 
 ## Messages
 
-The admin shows these messages. The wording says "Banners" rather than "Banner".
+The admin shows these messages. Versions before this one said "Banners" rather than "banner".
 
 | Message | When |
 |---|---|
-| You saved the Banners. | A save worked |
-| You deleted the Banners. | A delete worked |
-| This Banners no longer exists. | You opened a banner that was deleted |
-| Something went wrong while saving the Banners. | A save failed. The error is logged |
-| We can't find a Banners to delete. | You deleted a banner that was already gone |
+| You saved the banner. | A save worked |
+| You deleted the banner. | A delete worked |
+| This banner no longer exists. | You opened a banner that was deleted |
+| Something went wrong while saving the banner. | A save failed. The error is logged |
+| We can't find a banner to delete. | You deleted a banner that was already gone |
 
-![The You saved the Banners message](screenshots/hero-banner-slider-banner-saved-message-1280.webp)
+![The You saved the banner message](screenshots/hero-banner-slider-banner-saved-message-1280.webp)
 
 *The save message.*
 
-![The You deleted the Banners message](screenshots/hero-banner-slider-banner-deleted-message-1280.webp)
+![The You deleted the banner message](screenshots/hero-banner-slider-banner-deleted-message-1280.webp)
 
 *The delete message.*

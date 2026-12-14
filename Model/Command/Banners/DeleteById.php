@@ -36,13 +36,12 @@ class DeleteById implements \CoullWorks\BannerSlider\Api\Command\Banners\DeleteB
     }
 
     /**
-     * @param $bannersId
-     * @return bool|\CoullWorks\BannerSlider\Api\Data\BannersInterface
+     * @param int|string $bannersId
+     * @return bool
      * @throws \Magento\Framework\Exception\CouldNotDeleteException
      * @throws \Magento\Framework\Exception\LocalizedException
      */
-    public function execute($bannersId
-    )
+    public function execute($bannersId)
     {
         $bannersModel = $this->_get->execute($bannersId);
         return $this->_delete->execute($bannersModel);

@@ -21,7 +21,7 @@ interface DeleteByIdInterface {
 
     /**
      * @param $bannersId
-     * @return BannerSliderInterface
+     * @return bool
      */
     public function execute($bannersId);
 }

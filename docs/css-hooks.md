@@ -10,6 +10,7 @@
 | `.slide` | One slide in a slider |
 | `.overlay` and `.overlay .inner` | The overlay layer and its content box |
 | `.tabs` and `.tab` | The tabs strip and one tab (a `h4` with the banner name) |
+| `.cw-slider-autoplay-toggle` | The Pause/Play button inside a slider |
 | `.full-width`, `.full-height` | Added by Full Width and Full Page Height |
 | `.is-parallax` and `.img-parallax` | Added by Parallax, on the wrapper and the `<picture>` |
 | `.slick-*` | Slick's own classes |
@@ -23,4 +24,3 @@ The module defines no CSS custom properties. Its LESS reads your theme's variabl
 ## Slick
 
 Slick 1.9.0 (MIT) is bundled in `view/frontend/web/js/vendor/` with its LESS. There is no CDN request. The arrow font and loader image ship in `view/frontend/web/`.
-{pend('arrow font and loader asset paths after the fix. Verify the browser makes no 404 requests for slick fonts or ajax-loader.gif')}

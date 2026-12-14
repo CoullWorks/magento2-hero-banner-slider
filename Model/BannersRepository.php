@@ -97,7 +97,7 @@ class BannersRepository implements BannersRepositoryInterface
     public function delete(
         \CoullWorks\BannerSlider\Api\Data\BannersInterface $banners
     ) {
-        $this->_delete->execute($banners);
+        return $this->_delete->execute($banners);
     }
 
     /**
@@ -105,6 +105,6 @@ class BannersRepository implements BannersRepositoryInterface
      */
     public function deleteById($bannersId)
     {
-        $this->_deleteById->execute($bannersId);
+        return $this->_deleteById->execute($bannersId);
     }
 }

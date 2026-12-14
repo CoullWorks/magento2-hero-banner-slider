@@ -119,9 +119,12 @@ class Optimizer
 
         $adapter = $this->adapterFactory->create();
         $adapter->open($this->mediaDirectory->getAbsolutePath($source));
-        $adapter->constrainOnly(true);        // never upscale
-        $adapter->keepAspectRatio(true);
-        $adapter->quality(self::QUALITY);
+        // These three settings live on the abstract adapter that every shipped GD and Imagick adapter extends.
+        if ($adapter instanceof \Magento\Framework\Image\Adapter\AbstractAdapter) {
+            $adapter->constrainOnly(true);        // never upscale
+            $adapter->keepAspectRatio(true);
+            $adapter->quality(self::QUALITY);
+        }
         $adapter->resize($width, null);
         $adapter->save($this->mediaDirectory->getAbsolutePath($target));
     }

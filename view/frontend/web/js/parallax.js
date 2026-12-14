@@ -9,16 +9,47 @@
 define(['uiComponent', 'jquery'], function (Component, $) {
     'use strict';
 
+    /**
+     * Whether the visitor has asked the operating system for less motion.
+     *
+     * @return {Boolean}
+     */
+    function prefersReducedMotion() {
+        return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
     return Component.extend({
+        /**
+         * @param {Object} config
+         * @param {HTMLElement} node
+         * @return {Object}
+         */
         initialize: function (config, node) {
             var self = this,
                 img = $(node),
-                imgParent = img.parent();
+                imgParent = img.parent(),
+                scheduled = false;
 
+            // Visitors who asked for less motion get a still image: the stylesheet already
+            // places .img-parallax at the top of its box.
+            if (prefersReducedMotion()) {
+                return this;
+            }
+
+            // One recalculation per frame, however often the browser fires scroll.
             $(document).on('scroll', function () {
-                self.parallaxImage(img, imgParent);
+                if (scheduled) {
+                    return;
+                }
+                scheduled = true;
+                window.requestAnimationFrame(function () {
+                    scheduled = false;
+                    self.parallaxImage(img, imgParent);
+                });
             });
             self.parallaxImage(img, imgParent);
+
+            return this;
         },
 
         parallaxImage: function (img, imgParent) {

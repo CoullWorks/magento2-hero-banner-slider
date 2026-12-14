@@ -12,13 +12,14 @@ namespace CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider;
 
 use CoullWorks\BannerSlider\Model\BannerSliderFactory;
 use Magento\Backend\App\Action\Context;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\App\Request\DataPersistorInterface;
 
 /**
  * Class Delete
  * @package CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider
  */
-class Delete extends \CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider
+class Delete extends \CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider implements HttpPostActionInterface
 {
 
     /**
@@ -60,10 +61,14 @@ class Delete extends \CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider
             try {
                 // init model and delete
                 $model = $this->bannerSliderFactory->create();
-                $model->load($id);
+                $model->load(\CoullWorks\BannerSlider\Model\RequestId::from($id));
+                if (!$model->getId()) {
+                    $this->messageManager->addErrorMessage(__('This banner slider no longer exists.'));
+                    return $resultRedirect->setPath('*/*/');
+                }
                 $model->delete();
                 // display success message
-                $this->messageManager->addSuccessMessage(__('You deleted the Bannerslider.'));
+                $this->messageManager->addSuccessMessage(__('You deleted the banner slider.'));
                 // go to grid
                 return $resultRedirect->setPath('*/*/');
             } catch (\Exception $e) {
@@ -74,7 +79,7 @@ class Delete extends \CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider
             }
         }
         // display error message
-        $this->messageManager->addErrorMessage(__('We can\'t find a Bannerslider to delete.'));
+        $this->messageManager->addErrorMessage(__('We can\'t find a banner slider to delete.'));
         // go to grid
         return $resultRedirect->setPath('*/*/');
     }

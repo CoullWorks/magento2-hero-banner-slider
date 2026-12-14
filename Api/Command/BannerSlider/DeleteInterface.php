@@ -20,7 +20,7 @@ interface DeleteInterface {
 
     /**
      * @param BannerSliderInterface $bannerSlider
-     * @return BannerSliderInterface
+     * @return bool
      */
     public function execute(BannerSliderInterface $bannerSlider);
 }

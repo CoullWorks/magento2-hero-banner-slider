@@ -25,7 +25,7 @@ It is free to use. The source is available under a **proprietary licence** for a
 - **Fast images.** Each banner takes a desktop image and a phone image. The module resizes them (1920 and 828 pixels) and serves WebP with an original-format fallback. The hero loads eagerly with `fetchpriority="high"`.
 - **Layouts per placement.** Full width, full page height and parallax.
 - **Overlay content.** A WYSIWYG overlay per banner for headings, copy and buttons.
-- **A slider with fixed behaviour.** One slide at a time, autoplay every 4.5 seconds, a fade between slides, arrows, or a tabs strip under the slider. These are not settings. The module bundles the Slick carousel, self-hosted with no CDN.
+- **A slider with fixed behaviour.** One slide at a time, autoplay every 4.5 seconds with a Pause button for the visitor, a fade between slides, arrows, or a tabs strip under the slider. These are not settings. The module bundles the Slick carousel, self-hosted with no CDN.
 
 ## What it does not have
 

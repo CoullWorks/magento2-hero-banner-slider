@@ -48,7 +48,7 @@ class Delete implements \CoullWorks\BannerSlider\Api\Command\BannerSlider\Delete
 
     /**
      * @param BannerSliderInterface $bannerSlider
-     * @return bool|BannerSliderInterface
+     * @return bool
      * @throws CouldNotDeleteException
      */
     public function execute(

@@ -46,7 +46,7 @@ class Banners implements OptionSourceInterface {
     /**
      * Enabled banners only, so the Slides list and the Page Builder picker match the notice shown above them.
      *
-     * @return array
+     * @return array<int, array{label: string|null, value: string|null}>
      * @throws \Magento\Framework\Exception\LocalizedException
      */
     public function toOptionArray()

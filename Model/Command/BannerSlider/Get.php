@@ -43,7 +43,7 @@ class Get implements GetInterface {
     }
 
     /**
-     * @param $bannerSliderId
+     * @param int|string $bannerSliderId
      * @return BannerSliderInterface
      * @throws NoSuchEntityException
      */

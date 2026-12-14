@@ -18,7 +18,7 @@ interface GetListInterface {
 
     /**
      * @param \Magento\Framework\Api\SearchCriteriaInterface $criteria
-     * @return \CoullWorks\BannerSlider\Api\Data\BannersInterface
+     * @return \CoullWorks\BannerSlider\Api\Data\BannersSearchResultsInterface
      */
     public function execute(\Magento\Framework\Api\SearchCriteriaInterface $criteria);
 }

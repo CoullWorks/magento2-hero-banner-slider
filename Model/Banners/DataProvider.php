@@ -11,7 +11,6 @@ declare(strict_types=1);
 namespace CoullWorks\BannerSlider\Model\Banners;
 
 use CoullWorks\BannerSlider\Model\ResourceModel\Banners\CollectionFactory;
-use Magento\Catalog\Model\Category\Attribute\Backend\Image as ImageBackendModel;
 use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\App\Request\DataPersistorInterface;
 use Magento\Framework\File\Mime;
@@ -23,6 +22,10 @@ use Magento\Framework\Filesystem;
  */
 class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
 {
+    /**
+     * Data persistor key written by Controller\Adminhtml\Banners\Save after a failed save.
+     */
+    public const PERSISTOR_KEY = 'coullworks_banner_slider_banners';
 
     /**
      * @var \CoullWorks\BannerSlider\Model\ResourceModel\Banners\Collection
@@ -34,10 +37,15 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
      */
     protected $dataPersistor;
 
-
+    /**
+     * @var array<int|string, array<mixed>>|null
+     */
     protected $loadedData;
 
-    /* @var \Magento\Store\Model\StoreManagerInterface
+    /**
+     * Kept for constructor compatibility; image URLs come from the data model (see convertValues()).
+     *
+     * @var \Magento\Store\Model\StoreManagerInterface
      */
     protected $_storeManager;
     /**
@@ -65,8 +73,8 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
      * @param \Magento\Store\Model\StoreManagerInterface $storeManager
      * @param Filesystem $filesystem
      * @param Mime $mime
-     * @param array $meta
-     * @param array $data
+     * @param array<string, mixed> $meta
+     * @param array<string, mixed> $data
      * @throws \Magento\Framework\Exception\FileSystemException
      */
     public function __construct(
@@ -94,40 +102,38 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
     /**
      * Get data
      *
-     * @return array
+     * @return array<int|string, array<mixed>>
      */
     public function getData(): array
     {
-        if (isset($this->loadedData)) {
+        if ($this->loadedData !== null) {
             return $this->loadedData;
         }
-        $items = $this->collection->getItems();
-        foreach ($items as $model) {
-            $this->loadedData[$model->getId()] = $model->getData();
-            $this->loadedData[$model->getId()] = $this->convertValues($model, $this->loadedData[$model->getId()]);
-
+        $loaded = [];
+        foreach ($this->collection->getItems() as $model) {
+            $loaded[$model->getId()] = $this->convertValues($model, (array) $model->getData());
         }
-        $data = $this->dataPersistor->get('coullworks_banner_slider_banners');
-
-        if (!empty($data)) {
+        // Restore the form the admin submitted when the last save failed.
+        $data = $this->dataPersistor->get(self::PERSISTOR_KEY);
+        if (!empty($data) && is_array($data)) {
             $model = $this->collection->getNewEmptyItem();
             $model->setData($data);
-            $this->loadedData[$model->getId()] = $model->getData();
-            $this->loadedData[$model->getId()] = $this->convertValues($model, $this->loadedData[$model->getId()]);
+            $loaded[$model->getId()] = $this->convertValues($model, (array) $model->getData());
 
-            $this->dataPersistor->clear('coullworks_banner_slider_banners');
+            $this->dataPersistor->clear(self::PERSISTOR_KEY);
         }
 
+        $this->loadedData = $loaded;
 
-        return $this->loadedData ?? [];
+        return $this->loadedData;
     }
 
     /**
-     * @param \CoullWorks\BannerSlider\Model\Banners $model
-     * @param array $data
-     * @return array
+     * @param \Magento\Framework\DataObject $model
+     * @param array<mixed> $data
+     * @return array<mixed>
      */
-    private function convertValues($model, array $data): array
+    private function convertValues(\Magento\Framework\DataObject $model, array $data): array
     {
         $imageAttributes = [
             'banner_image_mobile',
@@ -135,7 +141,6 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
         ];
 
         foreach ($imageAttributes as $attribute) {
-
             if (!isset($data[$attribute])) {
                 continue;
             }
@@ -143,35 +148,31 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
             unset($data[$attribute]);
 
             $fileName = $model->getData($attribute);
+            if (!is_string($fileName)) {
+                continue;
+            }
             $path = $this->_mediaDirectory->getAbsolutePath($fileName);
 
-
             if ($this->_mediaDirectory->isExist($fileName)) {
-
                 $stat = $this->_mediaDirectory->stat($fileName);
                 $mime = $this->_mime->getMimeType($path);
 
-                // phpcs:ignore Magento2.Functions.DiscouragedFunction
-                $data[$attribute][0]['name'] = basename($fileName);
+                $dataModel = $model instanceof \CoullWorks\BannerSlider\Model\Banners
+                    ? $model->getDataModel()
+                    : null;
 
-                $data[$attribute][0]['url'] = $model->getDataModel()->getImageUrl($attribute);
-
-                $data[$attribute][0]['size'] = isset($stat) ? $stat['size'] : 0;
-                $data[$attribute][0]['type'] = $mime;
+                $data[$attribute] = [[
+                    // phpcs:ignore Magento2.Functions.DiscouragedFunction
+                    'name' => basename($fileName),
+                    'url' => $dataModel instanceof \CoullWorks\BannerSlider\Model\Data\Banners
+                        ? $dataModel->getImageUrl($attribute)
+                        : false,
+                    'size' => $stat['size'],
+                    'type' => $mime,
+                ]];
             }
         }
 
         return $data;
-    }
-
-    /**
-     * @param string $name
-     * @return string
-     * @throws \Magento\Framework\Exception\NoSuchEntityException
-     */
-    public function getImageUrl(string $name): string
-    {
-        $mediaUrl = $this->_storeManager->getStore()->getBaseUrl(\Magento\Framework\UrlInterface::URL_TYPE_MEDIA);
-        return 'media/banner/image/'.$name;
     }
 }

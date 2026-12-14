@@ -19,8 +19,11 @@ use Magento\Framework\App\Request\DataPersistorInterface;
  */
 abstract class Banners extends \Magento\Backend\App\Action
 {
+    /**
+     * Authorization level for the index, new and edit pages of this group.
+     */
+    public const ADMIN_RESOURCE = 'CoullWorks_BannerSlider::top_level';
 
-    const ADMIN_RESOURCE = 'CoullWorks_BannerSlider::top_level';
     /**
      * @var DataPersistorInterface
      */
@@ -47,8 +50,8 @@ abstract class Banners extends \Magento\Backend\App\Action
     public function initPage($resultPage)
     {
         $resultPage->setActiveMenu(self::ADMIN_RESOURCE)
-            ->addBreadcrumb(__('CoullWorks'), __('CoullWorks'))
-            ->addBreadcrumb(__('Banners'), __('Banners'));
+            ->addBreadcrumb((string) __('CoullWorks'), (string) __('CoullWorks'))
+            ->addBreadcrumb((string) __('Banners'), (string) __('Banners'));
         return $resultPage;
     }
 }

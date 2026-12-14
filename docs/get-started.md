@@ -17,7 +17,7 @@ Go to **Stores, Configuration, CoullWorks, Banner Slider**. **Enable** defaults 
 
 ## 3. Create a banner
 
-Open **Banners** and press **Add new Banners**. Set a name, upload a desktop image, optionally a phone image, switch **Hero Banner enabled** to Yes and save. Every field is explained in [Banners](banners.md).
+Open **Banners** and press **Add New Banner**. Set a name, upload a desktop image, optionally a phone image, switch **Hero Banner enabled** to Yes and save. Every field is explained in [Banners](banners.md).
 
 ## 4. Place it
 

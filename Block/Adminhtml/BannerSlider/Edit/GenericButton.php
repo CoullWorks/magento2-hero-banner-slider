@@ -19,6 +19,9 @@ use Magento\Backend\Block\Widget\Context;
 abstract class GenericButton
 {
 
+    /**
+     * @var Context
+     */
     protected $context;
 
     /**
@@ -36,14 +39,16 @@ abstract class GenericButton
      */
     public function getModelId()
     {
-        return $this->context->getRequest()->getParam('bannerslider_id');
+        $id = $this->context->getRequest()->getParam('bannerslider_id');
+
+        return is_numeric($id) ? (int) $id : null;
     }
 
     /**
      * Generate url by route and parameters
      *
      * @param   string $route
-     * @param   array $params
+     * @param   array<string, mixed> $params
      * @return  string
      */
     public function getUrl($route = '', $params = [])

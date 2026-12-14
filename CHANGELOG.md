@@ -4,6 +4,38 @@ All notable changes to this project are documented here, based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+- Admin save, delete, inline edit and image upload actions accept POST only, so the form key
+  is checked on every state change. The Delete button on both forms and the Delete action in
+  both grids now send a POST with the form key.
+- The image uploader only accepts the two banner image fields, and a saved image path is
+  confined to `banner/image/`.
+- The uploader checks the MIME type of an uploaded file as well as its extension
+  (`allowedMimeTypes` on the `ImageUpload` virtual type, as the core category uploader does).
+
+### Added
+- A **Pause** button on the slider (WCAG 2.2.2) that stops the slider and, when tabs are
+  shown, the tabs strip, and becomes **Play**.
+- The slider is a named carousel region for assistive technology, and the arrows have
+  translated labels ("Previous slide", "Next slide").
+- `prefers-reduced-motion`: no autoplay, no fade and a still parallax image.
+- Unit tests for the slider configuration flags, the admin controllers' ACL resources and
+  POST-only interfaces, the uploader paths in `etc/di.xml`, the Delete buttons and the grid
+  actions. `Test/Unit/bootstrap.php` provides `__()` and a Phrase renderer so the suite runs
+  outside a Magento install.
+
+### Fixed
+- The Banner Slider form keeps what you typed after a failed save.
+- `etc/module.xml` and `composer.json` declare the Magento modules the code depends on.
+- A stray template placeholder at the end of `docs/css-hooks.md`.
+
+### Changed
+- Consistent "banner" and "banner slider" wording in admin messages and buttons.
+- The `Slides` column in the Banner Sliders grid is read only.
+- The parallax scroll handler runs at most once per frame.
+
 ## [2.1.3] - 2026-11-17
 
 ### Added

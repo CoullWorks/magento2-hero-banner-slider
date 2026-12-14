@@ -40,16 +40,17 @@ class DeleteButton extends GenericButton implements ButtonProviderInterface
     }
 
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function getButtonData()
     {
         $data = [];
         if ($this->getModelId()) {
             $data = [
-                'label' => __('Delete Banners'),
+                'label' => __('Delete Banner'),
                 'class' => 'delete',
-                'on_click' => 'deleteConfirm(\'' . $this->getConfirmMessage() . '\', \'' . $this->getDeleteUrl() . '\')',
+                'on_click' => 'deleteConfirm(\'' . $this->getConfirmMessage() . '\', \'' . $this->getDeleteUrl()
+                    . '\', {"data": {}})',
                 'sort_order' => 20,
             ];
         }
@@ -64,7 +65,7 @@ class DeleteButton extends GenericButton implements ButtonProviderInterface
     private function getConfirmMessage(): string
     {
         try {
-            $name = (string) $this->repository->get($this->getModelId())->getBannerName();
+            $name = (string) $this->repository->get((string) $this->getModelId())->getBannerName();
         } catch (NoSuchEntityException $e) {
             $name = '';
         }

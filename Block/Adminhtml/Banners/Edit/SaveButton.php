@@ -20,12 +20,12 @@ class SaveButton extends GenericButton implements ButtonProviderInterface
 {
 
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function getButtonData()
     {
         return [
-            'label' => __('Save Banners'),
+            'label' => __('Save Banner'),
             'class' => 'save primary',
             'data_attribute' => [
                 'mage-init' => ['button' => ['event' => 'save']],

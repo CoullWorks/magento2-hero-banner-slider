@@ -67,9 +67,9 @@ class Edit extends \CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider
 
         // 2. Initial checking
         if ($id) {
-            $model->load($id);
+            $model->load(\CoullWorks\BannerSlider\Model\RequestId::from($id));
             if (!$model->getId()) {
-                $this->messageManager->addErrorMessage(__('This Bannerslider no longer exists.'));
+                $this->messageManager->addErrorMessage(__('This banner slider no longer exists.'));
                 /** @var \Magento\Backend\Model\View\Result\Redirect $resultRedirect */
                 $resultRedirect = $this->resultRedirectFactory->create();
                 return $resultRedirect->setPath('*/*/');
@@ -80,11 +80,13 @@ class Edit extends \CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider
         /** @var \Magento\Backend\Model\View\Result\Page $resultPage */
         $resultPage = $this->resultPageFactory->create();
         $this->initPage($resultPage)->addBreadcrumb(
-            $id ? __('Edit Bannerslider') : __('New Banner Slider'),
-            $id ? __('Edit Bannerslider') : __('New Banner Slider')
+            $id ? (string) __('Edit Bannerslider') : (string) __('New Banner Slider'),
+            $id ? (string) __('Edit Bannerslider') : (string) __('New Banner Slider')
         );
-        $resultPage->getConfig()->getTitle()->prepend(__('Banner Sliders'));
-        $resultPage->getConfig()->getTitle()->prepend($model->getId() ? __('Edit Banner Slider %1', $model->getId()) : __('New Banner Slider'));
+        $resultPage->getConfig()->getTitle()->prepend((string) __('Banner Sliders'));
+        $resultPage->getConfig()->getTitle()->prepend(
+            $model->getId() ? (string) __('Edit Banner Slider %1', $model->getId()) : (string) __('New Banner Slider')
+        );
         return $resultPage;
     }
 }

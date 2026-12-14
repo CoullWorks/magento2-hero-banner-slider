@@ -19,6 +19,10 @@ use Magento\Framework\App\Request\DataPersistorInterface;
  */
 class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
 {
+    /**
+     * Data persistor key written by Controller\Adminhtml\BannerSlider\Save after a failed save.
+     */
+    public const PERSISTOR_KEY = 'coullworks_banner_slider_bannerslider';
 
     /**
      * @var \CoullWorks\BannerSlider\Model\ResourceModel\BannerSlider\Collection
@@ -30,6 +34,9 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
      */
     protected $dataPersistor;
 
+    /**
+     * @var array<int|string, array<mixed>>|null
+     */
     protected $loadedData;
 
     /**
@@ -40,8 +47,8 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
      * @param string $requestFieldName
      * @param CollectionFactory $collectionFactory
      * @param DataPersistorInterface $dataPersistor
-     * @param array $meta
-     * @param array $data
+     * @param array<string, mixed> $meta
+     * @param array<string, mixed> $data
      */
     public function __construct(
         $name,
@@ -60,40 +67,50 @@ class DataProvider extends \Magento\Ui\DataProvider\AbstractDataProvider
     /**
      * Get data
      *
-     * @return array
+     * @return array<int|string, array<mixed>>
      */
     public function getData(): array
     {
-        if (isset($this->loadedData)) {
+        if ($this->loadedData !== null) {
             return $this->loadedData;
         }
-        $items = $this->collection->getItems();
-        foreach ($items as $model) {
-            $this->loadedData[$model->getId()] = $model->getData();
-            $this->loadedData[$model->getId()]['slides'] = $this->decodeSlides($model->getSlides());
+        $loaded = [];
+        foreach ($this->collection->getItems() as $model) {
+            $row = (array) $model->getData();
+            $row['slides'] = $this->decodeSlides($row['slides'] ?? null);
+            $loaded[$model->getId()] = $row;
         }
 
-        if (!empty($data)) {
+        // Restore the form the admin submitted when the last save failed.
+        $data = $this->dataPersistor->get(self::PERSISTOR_KEY);
+        if (!empty($data) && is_array($data)) {
             $model = $this->collection->getNewEmptyItem();
             $model->setData($data);
-            $this->loadedData[$model->getId()] = $model->getData();
-            $this->loadedData[$model->getId()]['slides'] = $this->decodeSlides($model->getSlides());
+            $row = (array) $model->getData();
+            $row['slides'] = $this->decodeSlides($row['slides'] ?? null);
+            $loaded[$model->getId()] = $row;
+
+            $this->dataPersistor->clear(self::PERSISTOR_KEY);
         }
 
-        return $this->loadedData ?? [];
+        $this->loadedData = $loaded;
+
+        return $this->loadedData;
     }
 
     /**
      * Null-safe decode of the stored slides JSON.
      *
      * @param mixed $slides
-     * @return array
+     * @return array<int|string, mixed>
      */
     private function decodeSlides($slides): array
     {
         if (!is_string($slides) || $slides === '') {
             return [];
         }
-        return json_decode($slides, true) ?? [];
+        $decoded = json_decode($slides, true);
+
+        return is_array($decoded) ? $decoded : [];
     }
 }

@@ -22,8 +22,14 @@ use CoullWorks\BannerSlider\Api\Data\BannersInterfaceFactory;
 class Banners extends \Magento\Framework\Model\AbstractModel implements IdentityInterface
 {
 
+    /**
+     * @var DataObjectHelper
+     */
     protected $dataObjectHelper;
 
+    /**
+     * @var BannersInterfaceFactory
+     */
     protected $bannersDataFactory;
 
     protected $_eventPrefix = 'coullworks_banner_slider_banners';
@@ -35,7 +41,7 @@ class Banners extends \Magento\Framework\Model\AbstractModel implements Identity
      * @param DataObjectHelper $dataObjectHelper
      * @param \CoullWorks\BannerSlider\Model\ResourceModel\Banners $resource
      * @param \CoullWorks\BannerSlider\Model\ResourceModel\Banners\Collection $resourceCollection
-     * @param array $data
+     * @param array<string, mixed> $data
      */
     public function __construct(
         \Magento\Framework\Model\Context $context,
@@ -57,7 +63,7 @@ class Banners extends \Magento\Framework\Model\AbstractModel implements Identity
      */
     public function getDataModel()
     {
-        $bannersData = $this->getData();
+        $bannersData = (array) $this->getData();
 
         $bannersDataObject = $this->bannersDataFactory->create();
         $this->dataObjectHelper->populateWithArray(
@@ -78,8 +84,20 @@ class Banners extends \Magento\Framework\Model\AbstractModel implements Identity
     public function getIdentities()
     {
         return [
-            \CoullWorks\BannerSlider\Block\Widget\BannerSlider::BANNER_CACHE_TAG . '_' . $this->getId(),
-            \CoullWorks\BannerSlider\Block\Widget\HeroBanner::CACHE_TAG . '_' . $this->getId(),
+            sprintf('%s_%s', \CoullWorks\BannerSlider\Block\Widget\BannerSlider::BANNER_CACHE_TAG, $this->idString()),
+            sprintf('%s_%s', \CoullWorks\BannerSlider\Block\Widget\HeroBanner::CACHE_TAG, $this->idString()),
         ];
+    }
+
+    /**
+     * The entity id as a string, empty for a model that has not been saved.
+     *
+     * @return string
+     */
+    private function idString(): string
+    {
+        $id = $this->getId();
+
+        return is_scalar($id) ? (string) $id : '';
     }
 }

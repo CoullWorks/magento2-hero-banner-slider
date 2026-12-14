@@ -12,15 +12,18 @@ namespace CoullWorks\BannerSlider\Ui\Component\Listing\Column;
 
 class BannersActions extends \Magento\Ui\Component\Listing\Columns\Column
 {
-    const URL_PATH_EDIT = 'coullworks_banner_slider/banners/edit';
-    const URL_PATH_DELETE = 'coullworks_banner_slider/banners/delete';
+    public const URL_PATH_EDIT = 'coullworks_banner_slider/banners/edit';
+    public const URL_PATH_DELETE = 'coullworks_banner_slider/banners/delete';
+
+    /**
+     * @var \Magento\Framework\UrlInterface
+     */
     protected $urlBuilder;
 
     /**
      * @var \Magento\Framework\Escaper
      */
     private $escaper;
-    const URL_PATH_DETAILS = 'coullworks_banner_slider/banners/details';
 
     /**
      * @param \Magento\Framework\View\Element\UiComponent\ContextInterface $context
@@ -76,7 +79,8 @@ class BannersActions extends \Magento\Ui\Component\Listing\Columns\Column
                             'confirm' => [
                                 'title' => __('Delete %1', $label),
                                 'message' => __('Are you sure you want to delete %1?', $label)
-                            ]
+                            ],
+                            'post' => true
                         ]
                     ];
                 }

@@ -264,6 +264,59 @@
             }
         }
     }
+
+    //  Pause/Play control added by slider.js (WCAG 2.2.2). Provisional treatment: it borrows the
+    //  arrow disc from _slick.less until the design pass settles the control's look.
+    .slider .cw-slider-autoplay-toggle {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        z-index: 10;
+        margin: 0;
+        padding: 0 14px;
+        min-height: 32px;
+        border: 0;
+        border-radius: 16px;
+        background: rgba(17, 17, 17, .72);
+        color: @color-white;
+        font-size: 13px;
+        line-height: 1;
+        cursor: pointer;
+        -webkit-box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+        -moz-box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+
+        &:hover, &:focus {
+            border: 0;
+            background: rgba(0, 0, 0, .92);
+            color: @color-white;
+        }
+
+        &:focus-visible {
+            outline: 2px solid @color-white;
+            outline-offset: 2px;
+            -webkit-box-shadow: 0 0 0 5px rgba(0, 0, 0, .85);
+            -moz-box-shadow: 0 0 0 5px rgba(0, 0, 0, .85);
+            box-shadow: 0 0 0 5px rgba(0, 0, 0, .85);
+        }
+    }
+
+    //  Reduced motion: slider.js already turns autoplay and the fade off; this removes the
+    //  remaining CSS transitions. !important beats the inline transition Slick writes.
+    @media (prefers-reduced-motion: reduce) {
+        .hero, .slider, .tabs.slick-slider {
+            &, * {
+                -webkit-transition: none !important;
+                -moz-transition: none !important;
+                -o-transition: none !important;
+                transition: none !important;
+                -webkit-animation: none !important;
+                -moz-animation: none !important;
+                -o-animation: none !important;
+                animation: none !important;
+            }
+        }
+    }
 }
 
 //
@@ -300,5 +353,10 @@
         .banner, .slide {
             height: 300px;
         }
+    }
+
+    .slider .cw-slider-autoplay-toggle {
+        right: 12px;
+        bottom: 12px;
     }
 }
