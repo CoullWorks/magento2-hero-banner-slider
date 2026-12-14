@@ -40,7 +40,7 @@ class DeleteButton extends GenericButton implements ButtonProviderInterface
     }
 
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function getButtonData()
     {
@@ -65,7 +65,7 @@ class DeleteButton extends GenericButton implements ButtonProviderInterface
     private function getConfirmMessage(): string
     {
         try {
-            $name = (string) $this->repository->get($this->getModelId())->getBannerName();
+            $name = (string) $this->repository->get((string) $this->getModelId())->getBannerName();
         } catch (NoSuchEntityException $e) {
             $name = '';
         }

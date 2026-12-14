@@ -10,10 +10,8 @@ declare(strict_types=1);
 
 namespace CoullWorks\BannerSlider\Block\Widget;
 
-use CoullWorks\BannerSlider\Api\BannerSliderRepositoryInterface;
 use CoullWorks\BannerSlider\Api\BannersRepositoryInterface;
 use CoullWorks\BannerSlider\Model\Image\Optimizer;
-use Magento\Framework\Api\SearchCriteriaBuilderFactory;
 use Magento\Framework\DataObject\IdentityInterface;
 use Magento\Framework\View\Element\Template;
 use Magento\Widget\Block\BlockInterface;
@@ -33,17 +31,12 @@ class HeroBanner extends Template implements IdentityInterface, BlockInterface
 
     public const CACHE_TAG = 'banner_h';
 
+    /**
+     * @var string
+     */
     protected $_cacheTag = self::CACHE_TAG;
 
     protected $_template = "banner/hero.phtml";
-    /**
-     * @var BannerSliderRepositoryInterface
-     */
-    private $bannerSliderRepository;
-    /**
-     * @var SearchCriteriaBuilderFactory
-     */
-    private $searchCriteriaBuilderFactory;
     /**
      * @var BannersRepositoryInterface
      */
@@ -55,17 +48,13 @@ class HeroBanner extends Template implements IdentityInterface, BlockInterface
 
     /**
      * HeroBanner constructor.
-     * @param BannerSliderRepositoryInterface $bannerSliderRepository
      * @param BannersRepositoryInterface $bannersRepository
-     * @param SearchCriteriaBuilderFactory $searchCriteriaBuilderFactory
      * @param \Magento\Cms\Model\Template\FilterProvider $contentProcessor
      * @param Template\Context $context
-     * @param array $data
+     * @param array<string, mixed> $data
      */
     public function __construct(
-        BannerSliderRepositoryInterface $bannerSliderRepository,
         BannersRepositoryInterface $bannersRepository,
-        SearchCriteriaBuilderFactory $searchCriteriaBuilderFactory,
         \Magento\Cms\Model\Template\FilterProvider $contentProcessor,
         Optimizer $optimizer,
         Template\Context $context,
@@ -73,9 +62,7 @@ class HeroBanner extends Template implements IdentityInterface, BlockInterface
     ) {
         parent::__construct($context, $data);
 
-        $this->bannerSliderRepository = $bannerSliderRepository;
         $this->bannersRepository = $bannersRepository;
-        $this->searchCriteriaBuilderFactory = $searchCriteriaBuilderFactory;
         $this->contentProcessor = $contentProcessor;
         $this->optimizer = $optimizer;
     }
@@ -139,14 +126,14 @@ class HeroBanner extends Template implements IdentityInterface, BlockInterface
     public function getSlide()
     {
         try {
-            return $this->bannersRepository->get($this->getData('banner_id'));
+            return $this->bannersRepository->get($this->bannerId());
         } catch (\Exception $e) {
             return false;
         }
     }
 
     /**
-     * @param $content
+     * @param string $content
      * @return string
      * @throws \Exception
      */
@@ -158,14 +145,26 @@ class HeroBanner extends Template implements IdentityInterface, BlockInterface
     /**
      * Get identities
      *
-     * @return array
+     * @return string[]
      */
     public function getIdentities()
     {
         return [
-            $this->_cacheTag . '_' . $this->getData('banner_id'),
-            BannerSlider::BANNER_CACHE_TAG . '_' . $this->getData('banner_id'),
+            $this->_cacheTag . '_' . $this->bannerId(),
+            BannerSlider::BANNER_CACHE_TAG . '_' . $this->bannerId(),
         ];
+    }
+
+    /**
+     * The banner id set on the widget, as a string ('' when absent).
+     *
+     * @return string
+     */
+    private function bannerId(): string
+    {
+        $bannerId = $this->getData('banner_id');
+
+        return is_scalar($bannerId) ? (string) $bannerId : '';
     }
 
     /**

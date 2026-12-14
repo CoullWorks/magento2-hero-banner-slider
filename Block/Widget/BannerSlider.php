@@ -14,7 +14,6 @@ use CoullWorks\BannerSlider\Api\BannersRepositoryInterface;
 use CoullWorks\BannerSlider\Api\Data\BannerSliderInterface;
 use CoullWorks\BannerSlider\Model\Image\Optimizer;
 use Magento\Cms\Model\Template\FilterProvider;
-use Magento\Framework\Api\SearchCriteriaBuilderFactory;
 use Magento\Framework\DataObject\IdentityInterface;
 use Magento\Framework\Serialize\Serializer\Json;
 use Magento\Framework\View\Element\Template;
@@ -52,10 +51,6 @@ class BannerSlider extends Template implements IdentityInterface, BlockInterface
      */
     private $bannerSliderRepository;
     /**
-     * @var SearchCriteriaBuilderFactory
-     */
-    private $searchCriteriaBuilderFactory;
-    /**
      * @var BannersRepositoryInterface
      */
     private $bannersRepository;
@@ -72,16 +67,14 @@ class BannerSlider extends Template implements IdentityInterface, BlockInterface
      * BannerSlider constructor.
      * @param BannerSliderRepositoryInterface $bannerSliderRepository
      * @param BannersRepositoryInterface $bannersRepository
-     * @param SearchCriteriaBuilderFactory $searchCriteriaBuilderFactory
      * @param FilterProvider $contentProcessor
      * @param Json $jsonSerializer
      * @param Template\Context $context
-     * @param array $data
+     * @param array<string, mixed> $data
      */
     public function __construct(
         BannerSliderRepositoryInterface $bannerSliderRepository,
         BannersRepositoryInterface $bannersRepository,
-        SearchCriteriaBuilderFactory $searchCriteriaBuilderFactory,
         FilterProvider $contentProcessor,
         Json $jsonSerializer,
         Optimizer $optimizer,
@@ -92,7 +85,6 @@ class BannerSlider extends Template implements IdentityInterface, BlockInterface
 
         $this->bannerSliderRepository = $bannerSliderRepository;
         $this->bannersRepository = $bannersRepository;
-        $this->searchCriteriaBuilderFactory = $searchCriteriaBuilderFactory;
         $this->contentProcessor = $contentProcessor;
         $this->jsonSerializer = $jsonSerializer;
         $this->optimizer = $optimizer;
@@ -155,15 +147,15 @@ class BannerSlider extends Template implements IdentityInterface, BlockInterface
     /**
      * Get identities
      *
-     * @return array
+     * @return string[]
      */
     public function getIdentities()
     {
-        $identities = [self::CACHE_TAG . '_' . $this->getData('slider_id')];
+        $identities = [self::CACHE_TAG . '_' . $this->sliderId()];
         $slider = $this->getSlider();
         $slideIds = $slider ? $this->getSliderSlides($slider) : [];
         foreach ((array) $slideIds as $slideId) {
-            $identities[] = self::BANNER_CACHE_TAG . '_' . $slideId;
+            $identities[] = self::BANNER_CACHE_TAG . '_' . (is_scalar($slideId) ? (string) $slideId : '');
         }
 
         return $identities;
@@ -203,6 +195,9 @@ class BannerSlider extends Template implements IdentityInterface, BlockInterface
     {
         $active = [];
         foreach ((array) $this->getSliderSlides($slider) as $slideId) {
+            if (!is_int($slideId) && !is_string($slideId)) {
+                continue;
+            }
             $slide = $this->getSlide($slideId);
             if ($slide && $slide->getEnabled()) {
                 $active[] = $slide;
@@ -213,14 +208,24 @@ class BannerSlider extends Template implements IdentityInterface, BlockInterface
     }
 
     /**
-     * @return bool|BannerSliderInterface
+     * The slider id set on the widget, as a string ('' when absent).
+     *
+     * @return string
+     */
+    private function sliderId(): string
+    {
+        $sliderId = $this->getData('slider_id');
+
+        return is_scalar($sliderId) ? (string) $sliderId : '';
+    }
+
+    /**
+     * @return BannerSliderInterface|false
      */
     public function getSlider()
     {
-        $sliderId= $this->getData('slider_id');
         try {
-            $bannerSlider = $this->bannerSliderRepository->get($sliderId);
-            return $bannerSlider;
+            return $this->bannerSliderRepository->get($this->sliderId());
         } catch (\Exception $e) {
             return false;
         }
@@ -228,34 +233,42 @@ class BannerSlider extends Template implements IdentityInterface, BlockInterface
 
     /**
      * @param BannerSliderInterface $slider
-     * @return array|bool
+     * @return array<int|string, mixed>|false
      */
     public function getSliderSlides($slider)
     {
         try {
-            $slides =  $this->jsonSerializer->unserialize($slider->getSlides());
-            return $slides;
+            $slides = $this->jsonSerializer->unserialize((string) $slider->getSlides());
+
+            return is_array($slides) ? $slides : false;
         } catch (\Exception $e) {
             return false;
         }
     }
 
+    /**
+     * @param int|string $bannerId
+     * @return \CoullWorks\BannerSlider\Api\Data\BannersInterface|false
+     */
     public function getSlide($bannerId)
     {
         try {
-            return $this->bannersRepository->get($bannerId);
+            return $this->bannersRepository->get((string) $bannerId);
         } catch (\Exception $e) {
             return false;
         }
     }
 
+    /**
+     * @return mixed
+     */
     public function showTabs()
     {
         return $this->getData('show_tabs');
     }
 
     /**
-     * @param $content
+     * @param string $content
      * @return string
      * @throws \Exception
      */
@@ -270,7 +283,7 @@ class BannerSlider extends Template implements IdentityInterface, BlockInterface
      * `autoplayControl` is not a Slick option: slider.js reads it and adds a Pause/Play button
      * (WCAG 2.2.2) that also pauses the tabs strip named in `asNavFor`.
      *
-     * @return false|string
+     * @return string
      */
     public function getSliderConfig()
     {
@@ -288,11 +301,11 @@ class BannerSlider extends Template implements IdentityInterface, BlockInterface
             $config['asNavFor'] = '#' . $this->getTabsHtmlId();
         }
 
-        return  $this->jsonSerializer->serialize($config);
+        return (string) $this->jsonSerializer->serialize($config);
     }
 
     /**
-     * @return false|string
+     * @return string
      */
     public function getTabsConfig()
     {
@@ -309,6 +322,6 @@ class BannerSlider extends Template implements IdentityInterface, BlockInterface
             'asNavFor' => '#' . $this->getHtmlId()
         ];
 
-        return $this->jsonSerializer->serialize($config);
+        return (string) $this->jsonSerializer->serialize($config);
     }
 }

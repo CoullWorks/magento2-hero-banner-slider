@@ -20,7 +20,7 @@ class SaveButton extends GenericButton implements ButtonProviderInterface
 {
 
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function getButtonData()
     {
