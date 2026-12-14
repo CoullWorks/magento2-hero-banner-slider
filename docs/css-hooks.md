@@ -24,4 +24,3 @@ The module defines no CSS custom properties. Its LESS reads your theme's variabl
 ## Slick
 
 Slick 1.9.0 (MIT) is bundled in `view/frontend/web/js/vendor/` with its LESS. There is no CDN request. The arrow font and loader image ship in `view/frontend/web/`.
-{pend('arrow font and loader asset paths after the fix. Verify the browser makes no 404 requests for slick fonts or ajax-loader.gif')}

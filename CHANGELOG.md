@@ -20,11 +20,14 @@ All notable changes to this project are documented here, based on
   translated labels ("Previous slide", "Next slide").
 - `prefers-reduced-motion`: no autoplay, no fade and a still parallax image.
 - Unit tests for the slider configuration flags, the admin controllers' ACL resources and
-  POST-only interfaces, the Delete buttons and the grid actions.
+  POST-only interfaces, the uploader paths in `etc/di.xml`, the Delete buttons and the grid
+  actions. `Test/Unit/bootstrap.php` provides `__()` and a Phrase renderer so the suite runs
+  outside a Magento install.
 
 ### Fixed
 - The Banner Slider form keeps what you typed after a failed save.
 - `etc/module.xml` and `composer.json` declare the Magento modules the code depends on.
+- A stray template placeholder at the end of `docs/css-hooks.md`.
 
 ### Changed
 - Consistent "banner" and "banner slider" wording in admin messages and buttons.
