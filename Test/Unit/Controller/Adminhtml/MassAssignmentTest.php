@@ -26,11 +26,10 @@ use Magento\Backend\Model\View\Result\Redirect;
 use Magento\Backend\Model\View\Result\RedirectFactory;
 use Magento\Catalog\Model\ImageUploader;
 use Magento\Framework\App\Request\DataPersistorInterface;
-use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Controller\Result\Json;
 use Magento\Framework\Controller\Result\JsonFactory;
 use Magento\Framework\Message\ManagerInterface;
-use Magento\Store\Api\Data\StoreInterface;
+use Magento\Store\Model\Store;
 use Magento\Store\Model\StoreManagerInterface;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -64,7 +63,7 @@ class MassAssignmentTest extends TestCase
     {
         $captured = [];
         $factory = $this->factoryReturning(BannersFactory::class, $this->capturingModel(Banners::class, $captured));
-        $store = $this->createMock(StoreInterface::class);
+        $store = $this->createMock(Store::class);
         $store->method('getBaseUrl')->willReturn('https://shop.test/media/');
         $storeManager = $this->createMock(StoreManagerInterface::class);
         $storeManager->method('getStore')->willReturn($store);
@@ -158,7 +157,6 @@ class MassAssignmentTest extends TestCase
      */
     private function context(array $post, array $params): Context
     {
-        $request = $this->createMock(RequestInterface::class);
         $request = $this->getMockBuilder(\Magento\Framework\App\Request\Http::class)
             ->disableOriginalConstructor()
             ->onlyMethods(['getPostValue', 'getParam'])

@@ -23,12 +23,10 @@ declare(strict_types=1);
 
 $autoload = dirname(__DIR__, 2) . '/vendor/autoload.php';
 if (!is_file($autoload)) {
-    fwrite(
-        STDERR,
+    throw new \RuntimeException(
         "vendor/autoload.php is missing. Run `composer install` in the module root"
-        . " (the CI workflow shows the Magento repository and dev packages it needs)." . PHP_EOL
+        . " (the CI workflow shows the Magento repository and dev packages it needs)."
     );
-    exit(1);
 }
 require $autoload;
 

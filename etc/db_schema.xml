@@ -12,7 +12,7 @@
 		</constraint>
 		<column name="enabled" nullable="true" xsi:type="boolean"/>
 		<column length="255" name="slider_name" nullable="true" xsi:type="varchar"/>
-		<column length="255" name="slides" nullable="true" xsi:type="varchar"/>
+		<column name="slides" nullable="true" xsi:type="text"/>
 	</table>
 	<table comment="coullworks_banner_slider_banners Table" engine="innodb" name="coullworks_banner_slider_banners" resource="default">
 		<column comment="Entity Id" identity="true" name="banners_id" nullable="false" padding="6" unsigned="false" xsi:type="smallint"/>

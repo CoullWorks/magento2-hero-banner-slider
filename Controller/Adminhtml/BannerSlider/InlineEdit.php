@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace CoullWorks\BannerSlider\Controller\Adminhtml\BannerSlider;
 
 use CoullWorks\BannerSlider\Model\BannerSliderFactory;
+use CoullWorks\BannerSlider\Model\WritableFields;
 use Magento\Framework\App\Action\HttpPostActionInterface;
 
 /**
@@ -77,7 +78,8 @@ class InlineEdit extends \Magento\Backend\App\Action implements HttpPostActionIn
                         continue;
                     }
                     try {
-                        $model->setData(array_merge($model->getData(), $postItems[$modelid]));
+                        $changes = WritableFields::filter((array)$postItems[$modelid], WritableFields::BANNER_SLIDERS);
+                        $model->setData(array_merge($model->getData(), $changes));
                         $model->save();
                     } catch (\Exception $e) {
                         $messages[] = __('[Banner slider ID: %1] %2', $modelid, $e->getMessage());

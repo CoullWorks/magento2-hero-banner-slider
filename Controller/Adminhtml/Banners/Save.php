@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace CoullWorks\BannerSlider\Controller\Adminhtml\Banners;
 
 use CoullWorks\BannerSlider\Model\BannersFactory;
+use CoullWorks\BannerSlider\Model\WritableFields;
 use Magento\Backend\App\Action\Context;
 use Magento\Catalog\Model\ImageUploader;
 use Magento\Framework\App\Action\HttpPostActionInterface;
@@ -72,6 +73,10 @@ class Save extends \Magento\Backend\App\Action implements HttpPostActionInterfac
 
         if ($data) {
             $id = $this->getRequest()->getParam('banners_id');
+            $data = WritableFields::filter($data, WritableFields::BANNERS);
+            if ($id) {
+                $data['banners_id'] = $id;
+            }
 
             $model = $this->bannersFactory->create()->load($id);
             if (!$model->getBannersId() && $id) {
